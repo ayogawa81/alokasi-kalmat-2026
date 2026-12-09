@@ -1,0 +1,2981 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0d110e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Bekal Korpasgat" />
+  <title>ALOKASI BEKAL TA 2026 — KORPASGAT</title>
+
+  <!-- SheetJS for Excel (.xlsx) Export/Import (Graceful CSV fallback if offline) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+
+  <style>
+    /* =========================================================================
+       SELF-CONTAINED PURE CSS (ANTI-RAKSASA SVG & OFFLINE/SANDBOX READY)
+       ========================================================================= */
+    :root {
+      --bg-base: #0d110e;
+      --bg-surface: #141a16;
+      --bg-card: #1b221e;
+      --bg-input: #101512;
+      --border-color: #29332d;
+      --border-strong: #3a473f;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-amber: #f59e0b;
+      --accent-amber-light: #fbbf24;
+      --accent-orange: #ea580c;
+      --accent-emerald: #10b981;
+      --accent-emerald-light: #34d399;
+      --accent-rose: #f43f5e;
+      --accent-sky: #38bdf8;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Strict SVG Protection to prevent giant unstyled SVGs in any environment */
+    svg {
+      display: block;
+      flex-shrink: 0;
+      max-width: 100%;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* =========================================================================
+       HEADER & BRANDING
+       ========================================================================= */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(13, 17, 14, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-shield-box {
+      width: 42px;
+      height: 42px;
+      min-width: 42px;
+      max-width: 42px;
+      max-height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f59e0b, #b45309);
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.25);
+    }
+
+    .brand-shield-inner {
+      width: 100%;
+      height: 100%;
+      background-color: #121714;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 2px;
+    }
+
+    .badge-korpasgat {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background-color: rgba(245, 158, 11, 0.18);
+      color: var(--accent-amber-light);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .badge-sync {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background-color: rgba(16, 185, 129, 0.14);
+      color: var(--accent-emerald-light);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .sync-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent-emerald-light);
+      display: inline-block;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .pulse { animation: pulseDot 1.6s infinite ease-in-out; }
+
+    @keyframes spinIcon {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin { animation: spinIcon 1s linear infinite; }
+
+    .app-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: -0.01em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-icon-header {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--accent-emerald-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-install {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #090d0a;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.3);
+    }
+
+    /* =========================================================================
+       MAIN CONTAINER & CARDS
+       ========================================================================= */
+    .main-container {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 12px 12px 92px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-surface {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Sheet Source Selector */
+    .sheet-bar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      padding: 0 2px;
+    }
+
+    .label-xs-upper {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    .sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background-color: var(--bg-card);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .sheet-tab-btn {
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .sheet-tab-btn.active {
+      background-color: var(--accent-amber);
+      color: #0b0f0c;
+      font-weight: 800;
+    }
+
+    /* KPI Summary Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .kpi-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 9px 6px;
+      text-align: center;
+    }
+
+    .kpi-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    .kpi-val {
+      font-size: 16px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background-color: var(--bg-card);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 10px;
+      border: 1px solid var(--border-color);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #10b981);
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+
+    /* =========================================================================
+       FILTER CONTROLS & CHIPS
+       ========================================================================= */
+    .chips-scroll {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .chips-scroll::-webkit-scrollbar { display: none; }
+
+    .group-chip {
+      flex-shrink: 0;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    .group-chip.active {
+      background-color: var(--accent-amber);
+      color: #0b0f0c;
+      border-color: var(--accent-amber-light);
+      font-weight: 800;
+    }
+
+    .filter-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    @media (min-width: 540px) {
+      .filter-grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .form-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12px;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent-amber);
+    }
+
+    .status-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .status-pill {
+      padding: 7px 4px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 700;
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      text-align: center;
+    }
+
+    .status-pill.active {
+      background-color: rgba(245, 158, 11, 0.18);
+      color: var(--accent-amber-light);
+      border-color: var(--accent-amber);
+    }
+
+    /* Satuan Banner */
+    .satuan-banner {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(16, 185, 129, 0.1));
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .satuan-banner-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================================================
+       ALLOCATION ITEM CARDS
+       ========================================================================= */
+    .item-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-card.complete {
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .item-card.partial {
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .item-tags {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .tag-satuan {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background-color: rgba(245, 158, 11, 0.16);
+      color: var(--accent-amber-light);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .tag-kategori {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    .status-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 99px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-badge.done {
+      background-color: rgba(16, 185, 129, 0.18);
+      color: var(--accent-emerald-light);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .status-badge.step {
+      background-color: rgba(245, 158, 11, 0.18);
+      color: var(--accent-amber-light);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .status-badge.pending {
+      background-color: rgba(244, 63, 94, 0.15);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.3);
+    }
+
+    .item-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    /* Quantity 3-column metrics */
+    .qty-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 11px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .qty-metric-label {
+      font-size: 10px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .qty-metric-val {
+      font-size: 14px;
+      font-weight: 800;
+      margin-top: 1px;
+    }
+
+    /* Step-by-step Quick Delivery Buttons (+1, +2, +3, Semua, Reset) */
+    .step-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .btn-step {
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 800;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      min-width: 40px;
+      text-align: center;
+    }
+
+    .btn-step:hover {
+      border-color: var(--accent-amber);
+      color: var(--accent-amber-light);
+    }
+
+    .btn-step-all {
+      background-color: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: var(--accent-emerald-light);
+    }
+
+    .btn-step-reset {
+      background-color: rgba(244, 63, 94, 0.14);
+      border-color: rgba(244, 63, 94, 0.35);
+      color: #fda4af;
+    }
+
+    .manual-qty-input {
+      width: 68px;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    /* Date & Keterangan Inputs */
+    .meta-inputs-grid {
+      display: grid;
+      grid-template-columns: 135px 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 400px) {
+      .meta-inputs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .riwayat-box {
+      font-size: 11px;
+      color: var(--text-secondary);
+      background-color: var(--bg-input);
+      border: 1px dashed var(--border-color);
+      border-radius: 8px;
+      padding: 6px 9px;
+    }
+
+    /* =========================================================================
+       BUTTONS & WHATSAPP / SYNC / MODAL STYLES
+       ========================================================================= */
+    .btn-primary {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #090d0a;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-emerald {
+      background-color: #059669;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .wa-textarea {
+      width: 100%;
+      min-height: 220px;
+      background-color: #090d0a;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #e2e8f0;
+      resize: vertical;
+    }
+
+    .wa-checklist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      margin-bottom: 6px;
+    }
+
+    /* =========================================================================
+       BOTTOM NAVIGATION BAR
+       ========================================================================= */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background-color: rgba(16, 21, 18, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-color);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    }
+
+    .bottom-nav-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border-radius: 11px;
+      color: var(--text-secondary);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .nav-btn.active {
+      background-color: rgba(245, 158, 11, 0.16);
+      color: var(--accent-amber-light);
+    }
+
+    /* =========================================================================
+       TOAST & INSTALL MODAL
+       ========================================================================= */
+    .toast-banner {
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      width: calc(100% - 24px);
+      max-width: 480px;
+      background-color: #1e293b;
+      border: 1px solid var(--accent-amber);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background-color: rgba(0, 0, 0, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .text-amber { color: var(--accent-amber-light); }
+    .text-emerald { color: var(--accent-emerald-light); }
+    .text-rose { color: #fda4af; }
+    .text-muted { color: var(--text-secondary); }
+  </style>
+</head>
+<body>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-box" class="toast-banner hidden"></div>
+
+  <!-- =====================================================================
+       STICKY HEADER (WITH EXPLICIT 36x36 SVG SHIELD LOGO)
+       ===================================================================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-wrap">
+        <div class="brand-shield-box">
+          <div class="brand-shield-inner">
+            <!-- Korpasgat Tactical Wing & Shield SVG with explicit 36x36 sizing -->
+            <svg width="26" height="26" style="width:26px;height:26px;min-width:26px;max-width:26px;max-height:26px;display:block;flex-shrink:0;" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M32 6L52 14V30C52 43.5 43.4 54.4 32 58C20.6 54.4 12 43.5 12 30V14L32 6Z" stroke="#f59e0b" stroke-width="4" fill="rgba(245,158,11,0.16)"/>
+              <path d="M16 27L32 21L48 27L44 33L32 29L20 33L16 27Z" fill="#f59e0b"/>
+              <path d="M32 13L34.5 20H42L36 24.5L38 31.5L32 27L26 31.5L28 24.5L22 20H29.5L32 13Z" fill="#fbbf24"/>
+              <path d="M22 41L32 37L42 41L39 46L32 43.5L25 46L22 41Z" fill="#f59e0b"/>
+            </svg>
+          </div>
+        </div>
+        <div class="brand-info">
+          <div class="brand-badges">
+            <span class="badge-korpasgat">KORPASGAT</span>
+            <button onclick="syncAllSheetsLive(true)" id="sync-badge" class="badge-sync" title="Sinkronisasi Live Google Sheet">
+              <span class="sync-dot pulse"></span>
+              <span id="sync-status-text">LIVE SYNC</span>
+            </button>
+          </div>
+          <h1 class="app-title">ALOKASI BEKAL TA 2026</h1>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button onclick="syncAllSheetsLive(true)" class="btn-icon-header" title="Sync Google Sheet Sekarang">
+          <svg id="header-sync-icon" width="18" height="18" style="width:18px;height:18px;min-width:18px;max-width:18px;max-height:18px;display:block;flex-shrink:0;" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+        </button>
+        <button id="btn-install-pwa" onclick="triggerInstallPWA()" class="btn-install">
+          <svg width="15" height="15" style="width:15px;height:15px;min-width:15px;max-width:15px;max-height:15px;display:block;flex-shrink:0;" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+          </svg>
+          <span>Pasang di HP</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN CONTENT CONTAINER
+       ===================================================================== -->
+  <main class="main-container">
+
+    <!-- 1. SUMBER DATA TABEL (SHEET KALMAT — GOOGLE SPREADSHEET) -->
+    <section class="card-surface">
+      <div class="sheet-bar-header" style="margin-bottom:0;">
+        <div>
+          <span class="label-xs-upper text-amber">Sumber Tabel: Sheet "KALMAT"</span>
+          <div class="text-muted" style="font-size:11px;margin-top:2px;">Tabel Terpadu (Satuan Lapangan + Staf & Gudang Makorpasgat)</div>
+        </div>
+        <span id="last-sync-label" class="mono text-emerald" style="font-size:10px;font-weight:700;">Auto-Sync: Aktif (30d)</span>
+      </div>
+    </section>
+
+    <!-- 2. RINGKASAN KPI REALISASI PENGIRIMAN -->
+    <section class="card-surface">
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-label">Alokasi</div>
+          <div id="kpi-total" class="kpi-val mono">0</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Terkirim</div>
+          <div id="kpi-sent" class="kpi-val mono text-emerald">0</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Sisa</div>
+          <div id="kpi-remain" class="kpi-val mono text-rose">0</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Realisasi</div>
+          <div id="kpi-percent" class="kpi-val mono text-amber">0%</div>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div id="kpi-bar" class="progress-fill" style="width: 0%;"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 1: ALOKASI & INPUT PENGIRIMAN BERTAHAP
+         =================================================================== -->
+    <div id="view-alokasi" style="display:flex;flex-direction:column;gap:12px;">
+      <!-- Filter Satuan & Kategori -->
+      <section class="card-surface" style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span class="label-xs-upper text-amber">Kelompok Satuan Tujuan</span>
+          <button onclick="resetFilters()" style="font-size:11px;color:#38bdf8;font-weight:700;">Reset Filter</button>
+        </div>
+
+        <div id="group-chips-row" class="chips-scroll"></div>
+
+        <div class="filter-grid-2">
+          <div>
+            <label class="form-label" for="filter-satuan">Satuan Tujuan</label>
+            <select id="filter-satuan" onchange="onSatuanFilterChange()" class="form-control"></select>
+          </div>
+          <div>
+            <label class="form-label" for="filter-kategori">Kategori Materiil</label>
+            <select id="filter-kategori" onchange="onKategoriFilterChange()" class="form-control"></select>
+          </div>
+        </div>
+
+        <div>
+          <label class="form-label" for="filter-search">Cari Barang / Satuan / Keterangan</label>
+          <input id="filter-search" type="text" oninput="onSearchFilterInput()" placeholder="Ketik nama barang, Yonko, Ki C, Denmatra, Satbravo..." class="form-control" />
+        </div>
+
+        <div class="status-pills">
+          <button onclick="setStatusFilter('ALL')" data-status="ALL" class="status-pill active">Semua</button>
+          <button onclick="setStatusFilter('PENDING')" data-status="PENDING" class="status-pill">Belum Kirim</button>
+          <button onclick="setStatusFilter('PARTIAL')" data-status="PARTIAL" class="status-pill">Bertahap</button>
+          <button onclick="setStatusFilter('DONE')" data-status="DONE" class="status-pill">Lengkap</button>
+        </div>
+      </section>
+
+      <!-- Banner Aksi Cepat Satuan Terpilih -->
+      <section id="satuan-banner" class="satuan-banner hidden">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+          <div>
+            <div id="satuan-banner-title" style="font-size:14px;font-weight:800;color:#fbbf24;">TUJUAN: -</div>
+            <div id="satuan-banner-sub" style="font-size:11px;color:#cbd5e1;">0 jenis materiil</div>
+          </div>
+        </div>
+        <div class="satuan-banner-actions">
+          <button onclick="markAllFilteredSent()" class="btn-emerald" style="flex:1;padding:8px 10px;font-size:11px;">Tandai Terkirim Semua</button>
+          <button onclick="goToWAWithSatuan()" class="btn-primary" style="flex:1;padding:8px 10px;font-size:11px;">Buat Info WA Satuan Ini</button>
+        </div>
+      </section>
+
+      <!-- Info Jumlah Hasil & Daftar Kartu Materiil -->
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:0 2px;font-size:11px;color:#94a3b8;">
+        <span id="list-count-info">Menampilkan 0 alokasi</span>
+        <span>Gunakan +1 / +2 / +3 / Semua</span>
+      </div>
+
+      <div id="allocation-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+
+      <button id="btn-load-more" onclick="loadMoreItems()" class="btn-secondary hidden" style="width:100%;">
+        Tampilkan Lebih Banyak...
+      </button>
+    </div>
+
+    <!-- ===================================================================
+         TAB 2: REKAPITULASI PER JENIS MATERIIL & PER SATUAN TUJUAN
+         =================================================================== -->
+    <div id="view-rekap" class="hidden" style="flex-direction:column;gap:12px;">
+      <section class="card-surface" style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <div>
+            <h2 style="font-size:14px;font-weight:800;color:#ffffff;">REKAPITULASI ALOKASI & PENGIRIMAN</h2>
+            <p class="text-muted" style="font-size:11px;">Rincian barang, jumlah total, sudah terkirim, dan belum terkirim</p>
+          </div>
+          <div style="display:flex;gap:4px;background:var(--bg-card);padding:3px;border-radius:10px;border:1px solid var(--border-color);">
+            <button onclick="setRekapSubMode('PERSATUAN')" data-rekapmode="PERSATUAN" class="rekap-mode-btn" style="padding:6px 10px;border-radius:8px;font-size:11px;font-weight:800;background-color:#f59e0b;color:#0b0f0c;">Per Satuan</button>
+            <button onclick="setRekapSubMode('PERBARANG')" data-rekapmode="PERBARANG" class="rekap-mode-btn" style="padding:6px 10px;border-radius:8px;font-size:11px;font-weight:700;color:#94a3b8;">Per Barang</button>
+          </div>
+        </div>
+
+        <!-- Filter khusus Rekap Per Satuan (Disamakan dengan Alokasi & Kirim) -->
+        <div id="rekap-satuan-controls" style="display:flex;flex-direction:column;gap:8px;background:var(--bg-input);border:1px solid var(--border-color);border-radius:12px;padding:10px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span class="label-xs-upper text-amber">Kelompok Satuan Tujuan</span>
+            <button onclick="resetRekapFilters()" style="font-size:11px;color:#38bdf8;font-weight:700;">Reset Filter</button>
+          </div>
+
+          <div id="rekap-group-chips-row" class="chips-scroll"></div>
+
+          <div class="filter-grid-2" style="margin-top:0;">
+            <div>
+              <label class="form-label" for="rekap-filter-satuan">Satuan Tujuan</label>
+              <select id="rekap-filter-satuan" onchange="onRekapSatuanFilterChange()" class="form-control"></select>
+            </div>
+            <div>
+              <label class="form-label" for="rekap-filter-kategori">Kategori Materiil</label>
+              <select id="rekap-filter-kategori" onchange="onRekapKategoriFilterChange()" class="form-control"></select>
+            </div>
+          </div>
+
+          <div>
+            <label class="form-label" for="rekap-search-satuan">Cari Barang / Satuan / Keterangan</label>
+            <input id="rekap-search-satuan" type="text" oninput="onRekapSearchInput()" placeholder="Ketik nama barang, Yonko, Ki C, Denmatra, Satbravo..." class="form-control" />
+          </div>
+
+          <div class="status-pills" style="margin-top:0;">
+            <button onclick="setRekapStatusFilter('ALL')" data-rekapstatus="ALL" class="rekap-status-pill status-pill active">Semua</button>
+            <button onclick="setRekapStatusFilter('PENDING')" data-rekapstatus="PENDING" class="rekap-status-pill status-pill">Belum Kirim</button>
+            <button onclick="setRekapStatusFilter('PARTIAL')" data-rekapstatus="PARTIAL" class="rekap-status-pill status-pill">Bertahap</button>
+            <button onclick="setRekapStatusFilter('DONE')" data-rekapstatus="DONE" class="rekap-status-pill status-pill">Lengkap</button>
+          </div>
+        </div>
+
+        <div id="rekap-items-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         TAB 3: GENERATOR INFO WHATSAPP (AKAN DIKIRIM / TERKIRIM / REKAP)
+         =================================================================== -->
+    <div id="view-wa" class="hidden" style="flex-direction:column;gap:12px;">
+      <section class="card-surface" style="display:flex;flex-direction:column;gap:10px;">
+        <div>
+          <h2 style="font-size:14px;font-weight:800;color:#ffffff;">GENERATOR INFO WHATSAPP PENGIRIMAN</h2>
+          <p class="text-muted" style="font-size:11px;">Susun otomatis daftar materiil yang mau & akan dikirim atau laporan terkirim</p>
+        </div>
+
+        <!-- Mode Selector -->
+        <div class="sheet-grid">
+          <button onclick="setWAMode('AKAN_DIKIRIM')" data-wamode="AKAN_DIKIRIM" class="wa-mode-btn active" style="padding:8px 4px;border-radius:9px;font-size:11px;font-weight:800;background-color:#f59e0b;color:#0b0f0c;">Mau / Akan Dikirim</button>
+          <button onclick="setWAMode('SUDAH_DIKIRIM')" data-wamode="SUDAH_DIKIRIM" class="wa-mode-btn" style="padding:8px 4px;border-radius:9px;font-size:11px;font-weight:700;color:#94a3b8;">Sudah Terkirim</button>
+          <button onclick="setWAMode('REKAP_SATUAN')" data-wamode="REKAP_SATUAN" class="wa-mode-btn" style="padding:8px 4px;border-radius:9px;font-size:11px;font-weight:700;color:#94a3b8;">Rekap Status</button>
+        </div>
+
+        <div class="filter-grid-2">
+          <div>
+            <label class="form-label" for="wa-satuan">Satuan Tujuan Penerima</label>
+            <select id="wa-satuan" onchange="onWASatuanChange()" class="form-control"></select>
+          </div>
+          <div>
+            <label class="form-label" for="wa-tanggal">Tanggal Rencana / Laporan</label>
+            <input id="wa-tanggal" type="date" onchange="generateWAText()" class="form-control" />
+          </div>
+        </div>
+
+        <div>
+          <label class="form-label" for="wa-note">Catatan Pengiriman / Kendaraan / Ekspedisi (Opsional)</label>
+          <input id="wa-note" type="text" oninput="generateWAText()" placeholder="Contoh: Angkutan Truk Yonbekang / Tahap I..." class="form-control" />
+        </div>
+
+        <!-- Checklist Barang yang Mau & Akan Dikirim -->
+        <div id="wa-plan-checklist-box" style="background-color:var(--bg-input);border:1px solid var(--border-color);border-radius:12px;padding:10px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <span class="label-xs-upper text-amber">Pilih Barang & Jumlah Akan Dikirim:</span>
+            <div style="display:flex;gap:8px;">
+              <button onclick="selectAllWAPlan()" style="font-size:11px;color:#34d399;font-weight:700;">Pilih Semua Sisa</button>
+              <button onclick="clearAllWAPlan()" style="font-size:11px;color:#fda4af;font-weight:700;">Kosongkan</button>
+            </div>
+          </div>
+          <div id="wa-plan-list" style="max-height:220px;overflow-y:auto;"></div>
+        </div>
+
+        <!-- Preview Textarea -->
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+            <label class="form-label" for="wa-preview" style="margin:0;">Preview Pesan WhatsApp (Dapat Diedit)</label>
+            <span id="wa-char-count" class="mono text-muted" style="font-size:10px;">0 karakter</span>
+          </div>
+          <textarea id="wa-preview" class="wa-textarea"></textarea>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button onclick="copyWAText()" class="btn-secondary">
+            <svg width="16" height="16" style="width:16px;height:16px;min-width:16px;max-width:16px;max-height:16px;display:block;flex-shrink:0;" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            <span>Salin Teks WA</span>
+          </button>
+          <button onclick="sendToWhatsApp()" class="btn-emerald">
+            <svg width="16" height="16" style="width:16px;height:16px;min-width:16px;max-width:16px;max-height:16px;display:block;flex-shrink:0;" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+            <span>Kirim WhatsApp</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         TAB 4: SINKRONISASI GOOGLE SHEETS, EXCEL & PWA
+         =================================================================== -->
+    <div id="view-sync" class="hidden" style="flex-direction:column;gap:12px;">
+      <!-- Auto-Sync Google Spreadsheet -->
+      <section class="card-surface" style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+          <div>
+            <h2 style="font-size:14px;font-weight:800;color:#ffffff;">1. AUTO-SYNC LIVE GOOGLE SHEETS (SHEET "KALMAT")</h2>
+            <p class="text-muted" style="font-size:11px;">ID: <span class="mono text-amber">1MjlnZtsEQTz9gEw8_p3oF_rrrkOWfGBLpjwQ4Nz2HF0</span> • GID: <span class="mono text-emerald">2078534886</span></p>
+          </div>
+          <label style="display:inline-flex;align-items:center;gap:6px;background:var(--bg-card);border:1px solid var(--border-color);padding:6px 10px;border-radius:10px;font-size:11px;font-weight:700;color:#34d399;">
+            <input type="checkbox" id="toggle-autosync" checked onchange="toggleAutoSync(this.checked)" />
+            <span>Auto 30d</span>
+          </label>
+        </div>
+
+        <div style="display:flex;gap:8px;">
+          <button onclick="syncAllSheetsLive(true)" id="btn-fetch-gsheet" class="btn-primary" style="width:100%;">
+            Sync Live Sheet "KALMAT" Sekarang
+          </button>
+        </div>
+
+        <div id="sync-log-box" class="mono" style="background:#090d0a;border:1px solid var(--border-color);border-radius:10px;padding:9px;font-size:11px;color:#cbd5e1;">
+          Status: Menunggu sinkronisasi live dari Sheet "KALMAT"...
+        </div>
+        <p class="text-muted" style="font-size:11px;">
+          *Setiap perubahan pada sheet <strong>KALMAT</strong> di Google Spreadsheet otomatis memperbarui data aplikasi tanpa menghapus progres pengiriman lokal.
+        </p>
+      </section>
+
+      <!-- Data Excel (.xlsx) -->
+      <section class="card-surface" style="display:flex;flex-direction:column;gap:10px;">
+        <h2 style="font-size:14px;font-weight:800;color:#ffffff;">2. DATA EXCEL LENGKAP (.XLSX)</h2>
+        <p class="text-muted" style="font-size:11px;">Unduh laporan Excel sheet <strong>KALMAT</strong> &amp; <strong>REKAP_NASIONAL</strong> atau unggah file Excel hasil edit.</p>
+        <div class="filter-grid-2">
+          <button onclick="exportToExcel()" class="btn-emerald">Download Data Excel (.xlsx)</button>
+          <label class="btn-secondary" style="cursor:pointer;">
+            <span>Import Excel (.xlsx / .csv)</span>
+            <input type="file" accept=".xlsx,.xls,.csv" onchange="importFromExcel(event)" class="hidden" />
+          </label>
+        </div>
+      </section>
+
+      <!-- 2-Way Apps Script Webhook -->
+      <section class="card-surface" style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <h2 style="font-size:14px;font-weight:800;color:#ffffff;">3. KIRIM BALIK KE GOOGLE SHEETS (2 ARAH)</h2>
+          <button onclick="toggleAppsScriptCode()" style="font-size:11px;color:#fbbf24;text-decoration:underline;font-weight:700;">Kode Script</button>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <input id="gas-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="form-control" />
+          <button onclick="saveAndPushGAS()" class="btn-primary" style="flex-shrink:0;">Kirim Sync</button>
+        </div>
+        <div id="gas-code-box" class="hidden" style="margin-top:6px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <span style="font-size:11px;color:#34d399;font-weight:700;">Salin ke Extensions &gt; Apps Script:</span>
+            <button onclick="copyGASCode()" style="font-size:11px;background:#1e293b;color:#fbbf24;padding:4px 8px;border-radius:6px;font-weight:700;">Salin Kode</button>
+          </div>
+          <pre id="gas-code-text" class="mono" style="background:#090d0a;border:1px solid var(--border-color);border-radius:10px;padding:8px;font-size:10px;overflow-x:auto;color:#cbd5e1;">function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName("LOG_PENGIRIMAN_PWA") || ss.insertSheet("LOG_PENGIRIMAN_PWA");
+  var payload = JSON.parse(e.postData.contents);
+  sheet.clear();
+  sheet.appendRow(["Sheet Sumber", "Satuan", "Kelompok", "Kategori", "Nama Barang", "Alokasi", "Terkirim", "Sisa", "Tanggal Kirim", "Keterangan", "Riwayat Tahap"]);
+  payload.items.forEach(function(item) {
+    if (item.terkirim > 0 || item.keterangan) {
+      sheet.appendRow([
+        item.sheetSource, item.satuan, item.kelompok, item.kategori, item.barang,
+        item.alokasi, item.terkirim, (item.alokasi - item.terkirim),
+        item.tanggal, item.keterangan, JSON.stringify(item.riwayat || [])
+      ]);
+    }
+  });
+  return ContentService.createTextOutput(JSON.stringify({status: "OK"})).setMimeType(ContentService.MimeType.JSON);
+}</pre>
+        </div>
+      </section>
+
+      <!-- PWA & Reset -->
+      <section class="card-surface" style="display:flex;flex-direction:column;gap:8px;">
+        <h2 style="font-size:14px;font-weight:800;color:#ffffff;">4. INSTALASI PWA & RESET DATA</h2>
+        <div class="filter-grid-2">
+          <button onclick="triggerInstallPWA()" class="btn-primary">Pasang Aplikasi di HP</button>
+          <button onclick="confirmResetLocal()" class="btn-secondary" style="color:#fda4af;border-color:rgba(244,63,94,0.4);">Reset Progres Pengiriman</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       BOTTOM NAVIGATION BAR (4 TABS WITH EXPLICIT 20x20 SVG ICONS)
+       ===================================================================== -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button onclick="switchTab('alokasi')" data-tab="alokasi" class="nav-btn active">
+        <svg width="20" height="20" style="width:20px;height:20px;min-width:20px;max-width:20px;max-height:20px;display:block;flex-shrink:0;" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+        </svg>
+        <span>Alokasi & Kirim</span>
+      </button>
+
+      <button onclick="switchTab('rekap')" data-tab="rekap" class="nav-btn">
+        <svg width="20" height="20" style="width:20px;height:20px;min-width:20px;max-width:20px;max-height:20px;display:block;flex-shrink:0;" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+        </svg>
+        <span>Rekap Satuan</span>
+      </button>
+
+      <button onclick="switchTab('wa')" data-tab="wa" class="nav-btn">
+        <svg width="20" height="20" style="width:20px;height:20px;min-width:20px;max-width:20px;max-height:20px;display:block;flex-shrink:0;" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+        </svg>
+        <span>Info WA</span>
+      </button>
+
+      <button onclick="switchTab('sync')" data-tab="sync" class="nav-btn">
+        <svg width="20" height="20" style="width:20px;height:20px;min-width:20px;max-width:20px;max-height:20px;display:block;flex-shrink:0;" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>
+        </svg>
+        <span>Sheet & Excel</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       MODAL PANDUAN INSTALL PWA DI HP (ANDROID & IPHONE)
+       ===================================================================== -->
+  <div id="install-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <h3 style="font-size:15px;font-weight:800;color:#fbbf24;">Pasang Aplikasi di Layar Utama HP</h3>
+        <button onclick="closeInstallModal()" style="font-size:18px;color:#94a3b8;padding:4px 8px;">✕</button>
+      </div>
+      <div style="font-size:12px;color:#cbd5e1;display:flex;flex-direction:column;gap:8px;">
+        <div style="background:var(--bg-card);padding:10px;border-radius:10px;border:1px solid var(--border-color);">
+          <strong style="color:#34d399;">Android (Google Chrome):</strong><br/>
+          Ketuk ikon titik tiga <strong>(⋮)</strong> di pojok kanan atas browser, lalu pilih <strong>"Instal aplikasi"</strong> atau <strong>"Tambahkan ke Layar utama"</strong>.
+        </div>
+        <div style="background:var(--bg-card);padding:10px;border-radius:10px;border:1px solid var(--border-color);">
+          <strong style="color:#38bdf8;">iPhone / iPad (Safari):</strong><br/>
+          Ketuk tombol <strong>Bagikan (Share)</strong> di bagian bawah layar, lalu pilih <strong>"Tambah ke Layar Utama" (Add to Home Screen)</strong>.
+        </div>
+      </div>
+      <button onclick="closeInstallModal()" class="btn-primary" style="width:100%;">Mengerti</button>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI RESET (PENGGANTI CONFIRM() BROWSER) -->
+  <div id="reset-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3 style="font-size:15px;font-weight:800;color:#fda4af;">Reset Semua Catatan Pengiriman?</h3>
+      <p style="font-size:12px;color:#cbd5e1;">Semua angka terkirim, tanggal pengiriman, dan keterangan lokal akan dikembalikan ke 0. Data alokasi tetap aman.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button onclick="closeResetModal()" class="btn-secondary">Batal</button>
+        <button onclick="executeResetLocal()" class="btn-primary" style="background:#e11d48;color:#fff;">Ya, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. PWA MANIFEST & SERVICE WORKER REGISTRATION (SELF-CONTAINED)
+    // =========================================================================
+    let deferredInstallPrompt = null;
+
+    (function initPWA() {
+      try {
+        const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#121714"/><path d="M32 6L52 14V30C52 43.5 43.4 54.4 32 58C20.6 54.4 12 43.5 12 30V14L32 6Z" stroke="#f59e0b" stroke-width="4" fill="#291d09"/><path d="M16 27L32 21L48 27L44 33L32 29L20 33L16 27Z" fill="#f59e0b"/><path d="M32 13L34.5 20H42L36 24.5L38 31.5L32 27L26 31.5L28 24.5L22 20H29.5L32 13Z" fill="#fbbf24"/></svg>`;
+        const iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+
+        const manifestObj = {
+          name: 'ALOKASI BEKAL TA 2026 — KORPASGAT',
+          short_name: 'Bekal Korpasgat',
+          description: 'Aplikasi PWA Monitoring Alokasi & Pengiriman Bekal TA 2026 Korpasgat',
+          start_url: './',
+          display: 'standalone',
+          background_color: '#0d110e',
+          theme_color: '#0d110e',
+          icons: [
+            { src: iconDataUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+            { src: iconDataUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+          ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = URL.createObjectURL(manifestBlob);
+        document.head.appendChild(manifestLink);
+
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+          const swCode = `
+            const CACHE_NAME = 'korpasgat-bekal-ta2026-v3';
+            self.addEventListener('install', e => {
+              self.skipWaiting();
+            });
+            self.addEventListener('activate', e => {
+              e.waitUntil(clients.claim());
+            });
+            self.addEventListener('fetch', e => {
+              if (e.request.method !== 'GET') return;
+              e.respondWith(
+                fetch(e.request).then(res => {
+                  const clone = res.clone();
+                  caches.open(CACHE_NAME).then(c => c.put(e.request, clone));
+                  return res;
+                }).catch(() => caches.match(e.request))
+              );
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        }
+      } catch (e) {
+        console.warn('PWA init info:', e);
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+      });
+    })();
+
+    function triggerInstallPWA() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then(() => {
+          deferredInstallPrompt = null;
+        });
+      } else {
+        document.getElementById('install-modal').classList.remove('hidden');
+      }
+    }
+
+    function closeInstallModal() {
+      document.getElementById('install-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 2. MASTER DATA: SATUAN TUJUAN (DENMATRA 1-3 & SATBRAVO TUNGGAL) & MATERIIL
+    // =========================================================================
+    const SHEET_ID = '1MjlnZtsEQTz9gEw8_p3oF_rrrkOWfGBLpjwQ4Nz2HF0';
+    const KALMAT_GID = '2078534886';
+    const STORAGE_KEY = 'korpasgat_bekal_ta2026_kalmat_v2';
+    const GAS_URL_KEY = 'korpasgat_gas_url_v3';
+    const AUTOSYNC_KEY = 'korpasgat_autosync_v3';
+
+    const SATUAN_GROUPS = [
+      {
+        kelompok: 'YON PARAKO',
+        satuan: [
+          'Yonko 461', 'Ki C 461', 'Yonko 462', 'Yonko 463', 'Ki B 463', 'Ki C 463',
+          'Yonko 464', 'Yonko 465', 'Ki C 465', 'Yonko 466', 'Yonko 471', 'Yonko 472',
+          'Yonko 473', 'Ki C 473', 'Yonko 481', 'Yonko 482'
+        ]
+      },
+      {
+        kelompok: 'KI C / KOMPI',
+        satuan: ['Ki C 461', 'Ki B 463', 'Ki C 463', 'Ki C 465', 'Ki C 473']
+      },
+      {
+        kelompok: 'YON ARHANUD',
+        satuan: [
+          'Denhanud 11', 'Denhanud 12', 'Denhanud 14', 'Denhanud 15',
+          'Denhanud 21', 'Denhanud 22', 'Denhanud 23', 'Denhanud 31', 'Denhanud 32'
+        ]
+      },
+      {
+        kelompok: 'DENMATRA',
+        satuan: ['Denmatra 1', 'Denmatra 2', 'Denmatra 3']
+      },
+      {
+        kelompok: 'SATBRAVO',
+        satuan: ['Satbravo']
+      },
+      {
+        kelompok: 'BRIGIF',
+        satuan: ['Brigif 1', 'Brigif 2', 'Brigif 3']
+      },
+      {
+        kelompok: 'MENARHANUD',
+        satuan: ['Menarhanud 1', 'Menarhanud 2', 'Menarhanud 3']
+      },
+      {
+        kelompok: 'LAMP I CB4 (STAF & GUDANG)',
+        satuan: [
+          'GUDIA', 'GPUS', 'STAF LOG', 'SAT HARPAL', 'STAF TER', 'STAF PERS',
+          'STAF SOPS', 'STAF SREN', 'STAF KOM', 'STAF KU', 'STAF KUM', 'SAT KOM',
+          'STAF SATPOM', 'STAF ADA', 'STAF PROGAR', 'STAF PIA GAB.', 'STAF SET',
+          'STAF SAHLI', 'OPS DENMA', 'PERS DENMA', 'URTU DENMA', 'ANG DENMA',
+          'DEN INTEL', 'STAF KOP', 'MESS PRW KLN', 'STAF IR', 'SMIN'
+        ]
+      },
+      {
+        kelompok: 'SATUAN ATAS LAIN',
+        satuan: ['Divisi Parako', 'Divisi Parako 2', 'Divisi Arhanud', 'Denma', 'Sisa / Cadangan']
+      }
+    ];
+
+    const ALL_SATUAN_LIST = [];
+    SATUAN_GROUPS.forEach(g => {
+      g.satuan.forEach(s => ALL_SATUAN_LIST.push({ satuan: s, kelompok: g.kelompok }));
+    });
+
+    const SATUAN_ALIASES = {
+      '461': 'Yonko 461', 'yonko 461': 'Yonko 461', 'yon parako 461': 'Yonko 461',
+      'kic 461': 'Ki C 461', 'ki c 461': 'Ki C 461', 'kic461': 'Ki C 461', 'ki.c 461': 'Ki C 461', 'kic-461': 'Ki C 461',
+      '462': 'Yonko 462', 'yonko 462': 'Yonko 462', 'yon parako 462': 'Yonko 462',
+      '463': 'Yonko 463', 'yonko 463': 'Yonko 463', 'yon parako 463': 'Yonko 463',
+      'kib 463': 'Ki B 463', 'ki b 463': 'Ki B 463', 'kib463': 'Ki B 463', 'ki.b 463': 'Ki B 463', 'kib-463': 'Ki B 463',
+      'kic463': 'Ki C 463', 'kic 463': 'Ki C 463', 'ki c 463': 'Ki C 463', 'ki.c 463': 'Ki C 463', 'kic-463': 'Ki C 463',
+      '464': 'Yonko 464', 'yonko 464': 'Yonko 464', 'yon parako 464': 'Yonko 464',
+      '465': 'Yonko 465', 'yonko 465': 'Yonko 465', 'yon parako 465': 'Yonko 465',
+      'kic 465': 'Ki C 465', 'ki c 465': 'Ki C 465', 'kic465': 'Ki C 465', 'ki.c 465': 'Ki C 465', 'kic-465': 'Ki C 465',
+      '466': 'Yonko 466', 'yonko 466': 'Yonko 466', 'yon parako 466': 'Yonko 466',
+      '471': 'Yonko 471', 'yonko 471': 'Yonko 471', 'yon parako 471': 'Yonko 471',
+      '472': 'Yonko 472', 'yonko 472': 'Yonko 472', 'yon parako 472': 'Yonko 472',
+      '473': 'Yonko 473', 'yonko 473': 'Yonko 473', 'yon parako 473': 'Yonko 473',
+      'kic 473': 'Ki C 473', 'ki c 473': 'Ki C 473', 'kic473': 'Ki C 473', 'ki.c 473': 'Ki C 473', 'kic-473': 'Ki C 473',
+      '481': 'Yonko 481', 'yonko 481': 'Yonko 481', 'yon parako 481': 'Yonko 481',
+      '482': 'Yonko 482', 'yonko 482': 'Yonko 482', 'yon parako 482': 'Yonko 482',
+      '11': 'Denhanud 11', 'denhanud 11': 'Denhanud 11', 'yon arhanud 11': 'Denhanud 11',
+      '12': 'Denhanud 12', 'denhanud 12': 'Denhanud 12', 'yon arhanud 12': 'Denhanud 12',
+      '14': 'Denhanud 14', 'denhanud 14': 'Denhanud 14', 'yon arhanud 14': 'Denhanud 14',
+      '15': 'Denhanud 15', 'denhanud 15': 'Denhanud 15', 'yon arhanud 15': 'Denhanud 15',
+      '21': 'Denhanud 21', 'denhanud 21': 'Denhanud 21', 'yon arhanud 21': 'Denhanud 21',
+      '22': 'Denhanud 22', 'denhanud 22': 'Denhanud 22', 'yon arhanud 22': 'Denhanud 22',
+      '23': 'Denhanud 23', 'denhanud 23': 'Denhanud 23', 'yon arhanud 23': 'Denhanud 23',
+      '31': 'Denhanud 31', 'denhanud 31': 'Denhanud 31', 'yon arhanud 31': 'Denhanud 31',
+      '32': 'Denhanud 32', 'denhanud 32': 'Denhanud 32', 'yon arhanud 32': 'Denhanud 32',
+      'denmatra 1': 'Denmatra 1', 'matra 1': 'Denmatra 1', 'satmatra 1': 'Denmatra 1',
+      'denmatra 2': 'Denmatra 2', 'matra 2': 'Denmatra 2', 'satmatra 2': 'Denmatra 2',
+      'denmatra 3': 'Denmatra 3', 'matra 3': 'Denmatra 3', 'satmatra 3': 'Denmatra 3',
+      'brv 90': 'Satbravo', 'brv90': 'Satbravo', 'satbravo': 'Satbravo', 'satbravo 90': 'Satbravo', 'denbravo': 'Satbravo', 'denbravo 90': 'Satbravo',
+      'brigif 1': 'Brigif 1', 'brigade 1': 'Brigif 1',
+      'brigif 2': 'Brigif 2', 'brigade 2': 'Brigif 2',
+      'brigif 3': 'Brigif 3', 'brigade 3': 'Brigif 3',
+      'menarhanud 1': 'Menarhanud 1', 'resimen 1': 'Menarhanud 1',
+      'menarhanud 2': 'Menarhanud 2', 'resimen 2': 'Menarhanud 2',
+      'menarhanud 3': 'Menarhanud 3', 'resimen 3': 'Menarhanud 3',
+      'divisi parako': 'Divisi Parako', 'div prk': 'Divisi Parako', 'div prk 1': 'Divisi Parako',
+      'divisi parako 2': 'Divisi Parako 2', 'div prk 2': 'Divisi Parako 2',
+      'divisi arhanud': 'Divisi Arhanud', 'div arh': 'Divisi Arhanud',
+      'denma': 'Denma',
+      'gudia': 'GUDIA', 'gpus': 'GPUS', 'staf log': 'STAF LOG', 'staflog': 'STAF LOG',
+      'sat harpal': 'SAT HARPAL', 'satharpal': 'SAT HARPAL', 'staf ter': 'STAF TER',
+      'staf pers': 'STAF PERS', 'staf sops': 'STAF SOPS', 'staf sren': 'STAF SREN',
+      'staf kom': 'STAF KOM', 'staf ku': 'STAF KU', 'staf kum': 'STAF KUM',
+      'sat kom': 'SAT KOM', 'satkom': 'SAT KOM', 'staf satpom': 'STAF SATPOM',
+      'staf ada': 'STAF ADA', 'staf progar': 'STAF PROGAR',
+      'staf pia gab.': 'STAF PIA GAB.', 'staf pia gab': 'STAF PIA GAB.',
+      'staf set': 'STAF SET', 'staf sahli': 'STAF SAHLI',
+      'ops denma': 'OPS DENMA', 'pers denma': 'PERS DENMA',
+      'urtu denma': 'URTU DENMA', 'ang denma': 'ANG DENMA',
+      'den intel': 'DEN INTEL', 'staf kop': 'STAF KOP',
+      'mess prw kln': 'MESS PRW KLN', 'staf ir': 'STAF IR', 'smin': 'SMIN',
+      'sisa': 'Sisa / Cadangan'
+    };
+
+    const MATERIIL_MASTER = [
+      { kode: 'A1', kategori: 'A. Alpal Lain-lain', barang: 'PC Desktop', satuanBarang: 'Unit' },
+      { kode: 'A2', kategori: 'A. Alpal Lain-lain', barang: 'Printer', satuanBarang: 'Unit' },
+      { kode: 'A3', kategori: 'A. Alpal Lain-lain', barang: 'Laptop', satuanBarang: 'Unit' },
+      { kode: 'A4', kategori: 'A. Alpal Lain-lain', barang: 'Layar Motorized 96" (244x244 cm)', satuanBarang: 'Unit' },
+      { kode: 'A5', kategori: 'A. Alpal Lain-lain', barang: 'Layar Tripod 84" (213x213 cm)', satuanBarang: 'Unit' },
+      { kode: 'A6', kategori: 'A. Alpal Lain-lain', barang: 'Scanner', satuanBarang: 'Unit' },
+      { kode: 'A7', kategori: 'A. Alpal Lain-lain', barang: 'Web Camera (plus Microphone dan speaker)', satuanBarang: 'Unit' },
+      { kode: 'A8', kategori: 'A. Alpal Lain-lain', barang: 'LCD Projector 5000 Lumens', satuanBarang: 'Unit' },
+      { kode: 'A9', kategori: 'A. Alpal Lain-lain', barang: 'UPS', satuanBarang: 'Unit' },
+      { kode: 'A10', kategori: 'A. Alpal Lain-lain', barang: 'Mesin Penghancur Kertas', satuanBarang: 'Unit' },
+      { kode: 'A11', kategori: 'A. Alpal Lain-lain', barang: 'Mesin Potong Rumput Dorong', satuanBarang: 'Unit' },
+      { kode: 'A12', kategori: 'A. Alpal Lain-lain', barang: 'Mesin Potong Rumput Gendong', satuanBarang: 'Unit' },
+      { kode: 'B1', kategori: 'B. Perlengkapan Lapangan', barang: 'Tenda DOME/Lengkung', satuanBarang: 'Bh' },
+      { kode: 'B2', kategori: 'B. Perlengkapan Lapangan', barang: 'Velbed Alumunium', satuanBarang: 'Bh' },
+      { kode: 'B3', kategori: 'B. Perlengkapan Lapangan', barang: 'Meja Kursi Lapangan Fiber', satuanBarang: 'Bh' },
+      { kode: 'C1', kategori: 'C. Alat Dapur Lapangan', barang: 'Aldurlap 30 Item', satuanBarang: 'Set' },
+      { kode: 'D1', kategori: 'D. Alpalsus PHH', barang: 'Alpalsus PHH (9 Item Lengkap)', satuanBarang: 'Set' },
+      { kode: 'E1', kategori: 'E. Alat Pergudangan', barang: 'Hand Pallet Truck 3000 Kg', satuanBarang: 'Bh' },
+      { kode: 'E2', kategori: 'E. Alat Pergudangan', barang: 'Rak Speed Lock 4 Tingkat', satuanBarang: 'Bh' },
+      { kode: 'E3', kategori: 'E. Alat Pergudangan', barang: 'Pallet Plastik', satuanBarang: 'Bh' },
+      { kode: 'E4', kategori: 'E. Alat Pergudangan', barang: 'Toolkit', satuanBarang: 'Bh' },
+      { kode: 'E5', kategori: 'E. Alat Pergudangan', barang: 'Trolley Kap. 300 Kg', satuanBarang: 'Bh' },
+      { kode: 'E6', kategori: 'E. Alat Pergudangan', barang: 'Part Cabinet 40 Drawer', satuanBarang: 'Bh' },
+      { kode: 'F1', kategori: 'F. IPPSET', barang: 'IPPSET (Hitam)', satuanBarang: 'Set' },
+      { kode: 'F2', kategori: 'F. IPPSET', barang: 'IPPSET (Olive Green)', satuanBarang: 'Set' },
+      { kode: 'G1', kategori: 'G. Altimeter', barang: 'ALTIMETER', satuanBarang: 'Unit' },
+      { kode: 'H1', kategori: 'H. GPS', barang: 'GPS', satuanBarang: 'Unit' },
+      { kode: 'I1', kategori: 'I. Kompas', barang: 'KOMPAS', satuanBarang: 'Unit' }
+    ];
+
+    const SHEET1_EXACT_ALLOCATIONS = {
+      A1: { 'Yonko 464': 13, 'Yonko 481': 13, 'Denhanud 31': 13, 'Denhanud 32': 13, 'Denmatra 3': 13, 'Brigif 3': 5, 'Menarhanud 2': 2, 'Menarhanud 3': 2, 'Divisi Parako': 4, 'Divisi Arhanud': 4, 'Divisi Parako 2': 6 },
+      A2: { 'Yonko 464': 13, 'Yonko 481': 13, 'Denhanud 31': 13, 'Denhanud 32': 13, 'Denmatra 3': 13, 'Brigif 3': 5, 'Menarhanud 2': 2, 'Menarhanud 3': 2, 'Divisi Parako': 4, 'Divisi Arhanud': 4, 'Divisi Parako 2': 8 },
+      A3: { 'Yonko 464': 3, 'Yonko 481': 3, 'Denhanud 23': 1, 'Denhanud 31': 3, 'Denmatra 3': 3, 'Brigif 2': 1, 'Brigif 3': 1, 'Menarhanud 1': 1, 'Menarhanud 2': 1, 'Menarhanud 3': 1, 'Divisi Parako': 1, 'Divisi Arhanud': 1 },
+      A4: { 'Yonko 464': 1, 'Yonko 481': 1, 'Denhanud 31': 1, 'Denhanud 32': 1, 'Denmatra 3': 1, 'Divisi Parako': 1 },
+      A5: { 'Yonko 464': 1, 'Yonko 481': 1, 'Denhanud 31': 1, 'Denhanud 32': 1, 'Denmatra 3': 1, 'Divisi Parako': 1 },
+      A6: { 'Yonko 464': 1, 'Yonko 481': 1, 'Denhanud 31': 1, 'Denhanud 32': 1, 'Denmatra 3': 1 },
+      A7: { 'Yonko 464': 1, 'Yonko 471': 1, 'Yonko 481': 1, 'Denhanud 31': 1, 'Denhanud 32': 1, 'Denmatra 3': 1, 'Brigif 3': 1, 'Divisi Parako': 1, 'Divisi Arhanud': 1 },
+      A8: { 'Yonko 464': 1, 'Yonko 481': 1, 'Denhanud 31': 1, 'Denhanud 32': 1, 'Denmatra 3': 1, 'Brigif 1': 1, 'Brigif 2': 1, 'Brigif 3': 1, 'Menarhanud 1': 1, 'Menarhanud 2': 1, 'Divisi Parako': 1, 'Divisi Arhanud': 1 },
+      A9: { 'Yonko 464': 10, 'Yonko 481': 10, 'Denhanud 21': 1, 'Denhanud 22': 1, 'Denhanud 23': 1, 'Denhanud 31': 10, 'Denhanud 32': 10, 'Denmatra 2': 1, 'Denmatra 3': 10, 'Satbravo': 1, 'Brigif 1': 1, 'Brigif 2': 5, 'Brigif 3': 6, 'Menarhanud 2': 4, 'Menarhanud 3': 5, 'Divisi Parako': 5, 'Divisi Arhanud': 4, 'Divisi Parako 2': 8 },
+      A10: { 'Yonko 464': 3, 'Yonko 481': 3, 'Denhanud 31': 3, 'Denhanud 32': 3, 'Denmatra 3': 3, 'Brigif 2': 3, 'Brigif 3': 3, 'Menarhanud 1': 3, 'Menarhanud 2': 3, 'Divisi Parako': 2 },
+      A11: { 'Yonko 464': 3, 'Yonko 481': 3, 'Denhanud 31': 3, 'Denhanud 32': 1, 'Denmatra 3': 3, 'Brigif 2': 1, 'Brigif 3': 2, 'Menarhanud 1': 1, 'Menarhanud 2': 1, 'Menarhanud 3': 1, 'Divisi Parako': 1, 'Divisi Arhanud': 1, 'Divisi Parako 2': 1 },
+      A12: { 'Yonko 464': 5, 'Yonko 481': 5, 'Denhanud 31': 5, 'Denhanud 32': 5, 'Denmatra 3': 5, 'Brigif 2': 2, 'Brigif 3': 2, 'Menarhanud 1': 2, 'Menarhanud 2': 2, 'Menarhanud 3': 2, 'Divisi Parako': 2, 'Divisi Arhanud': 2, 'Divisi Parako 2': 2 },
+      B1: { 'Yonko 464': 1, 'Divisi Parako': 4, 'Divisi Arhanud': 1, 'Divisi Parako 2': 5 },
+      B3: { 'Yonko 464': 20, 'Yonko 481': 20, 'Denhanud 31': 10, 'Denhanud 32': 10, 'Denmatra 3': 10, 'Brigif 1': 5, 'Brigif 2': 15, 'Brigif 3': 10, 'Menarhanud 1': 5, 'Menarhanud 2': 15, 'Menarhanud 3': 10, 'Divisi Parako': 5, 'Divisi Arhanud': 5, 'Divisi Parako 2': 40 },
+      C1: {
+        'Yonko 461': 1, 'Yonko 463': 1, 'Ki B 463': 1,
+        'Yonko 464': 5, 'Yonko 465': 1, 'Yonko 471': 1, 'Yonko 472': 2, 'Yonko 473': 2, 'Ki C 473': 1,
+        'Yonko 481': 5, 'Yonko 482': 1,
+        'Denhanud 11': 1, 'Denhanud 14': 1, 'Denhanud 15': 1,
+        'Denhanud 21': 1, 'Denhanud 22': 1, 'Denhanud 23': 2, 'Denhanud 31': 1, 'Denhanud 32': 5,
+        'Denmatra 1': 5, 'Denmatra 2': 1, 'Denmatra 3': 2, 'Satbravo': 5,
+        'Brigif 1': 1, 'Brigif 2': 5, 'Brigif 3': 2, 'Menarhanud 1': 1, 'Menarhanud 2': 2, 'Menarhanud 3': 2,
+        'Divisi Parako': 5, 'Divisi Arhanud': 2, 'Divisi Parako 2': 5
+      },
+      E1: {
+        'Yonko 461': 1, 'Yonko 463': 1, 'Ki B 463': 1,
+        'Yonko 464': 2, 'Yonko 465': 1, 'Yonko 471': 1, 'Yonko 472': 1, 'Yonko 473': 1, 'Ki C 473': 1,
+        'Yonko 481': 2, 'Yonko 482': 1,
+        'Denhanud 11': 1, 'Denhanud 14': 1, 'Denhanud 15': 1,
+        'Denhanud 21': 1, 'Denhanud 22': 1, 'Denhanud 23': 1, 'Denhanud 31': 2, 'Denhanud 32': 2,
+        'Denmatra 1': 1, 'Denmatra 2': 1, 'Denmatra 3': 2, 'Satbravo': 2,
+        'Brigif 1': 1, 'Brigif 2': 1, 'Brigif 3': 1, 'Menarhanud 1': 1, 'Menarhanud 2': 1, 'Menarhanud 3': 1,
+        'Divisi Parako': 1, 'Divisi Arhanud': 1, 'Divisi Parako 2': 1
+      },
+      E2: {
+        'Yonko 464': 5, 'Yonko 471': 2, 'Yonko 472': 2, 'Yonko 481': 3,
+        'Denhanud 23': 2, 'Denhanud 31': 3, 'Denhanud 32': 3,
+        'Denmatra 1': 2, 'Denmatra 2': 7, 'Denmatra 3': 3, 'Satbravo': 6,
+        'Brigif 1': 5, 'Brigif 2': 5, 'Brigif 3': 1, 'Menarhanud 1': 1, 'Menarhanud 2': 1, 'Menarhanud 3': 1,
+        'Divisi Parako': 1, 'Divisi Arhanud': 1, 'Divisi Parako 2': 4
+      },
+      E3: {
+        'Yonko 461': 5, 'Ki C 461': 5, 'Yonko 462': 5, 'Yonko 463': 5, 'Ki B 463': 5, 'Ki C 463': 5,
+        'Yonko 464': 10, 'Yonko 465': 5, 'Ki C 465': 5, 'Yonko 466': 5, 'Yonko 471': 5, 'Yonko 472': 5,
+        'Yonko 473': 5, 'Ki C 473': 5, 'Yonko 481': 10, 'Yonko 482': 5,
+        'Denhanud 11': 5, 'Denhanud 12': 5, 'Denhanud 14': 5, 'Denhanud 15': 5,
+        'Denhanud 21': 5, 'Denhanud 22': 5, 'Denhanud 23': 5, 'Denhanud 31': 10, 'Denhanud 32': 10,
+        'Denmatra 1': 5, 'Denmatra 2': 5, 'Denmatra 3': 10, 'Satbravo': 25,
+        'Brigif 1': 10, 'Brigif 2': 10, 'Brigif 3': 10, 'Menarhanud 1': 10, 'Menarhanud 2': 10, 'Menarhanud 3': 10
+      },
+      E4: {
+        'Yonko 461': 1, 'Ki C 461': 1, 'Yonko 462': 2, 'Yonko 463': 2, 'Ki B 463': 1, 'Ki C 463': 1,
+        'Yonko 464': 2, 'Yonko 465': 2, 'Ki C 465': 1, 'Yonko 466': 2, 'Yonko 471': 2, 'Yonko 472': 2,
+        'Yonko 473': 2, 'Ki C 473': 1, 'Yonko 481': 2, 'Yonko 482': 2,
+        'Denhanud 11': 2, 'Denhanud 12': 2, 'Denhanud 14': 2, 'Denhanud 15': 2,
+        'Denhanud 21': 2, 'Denhanud 22': 2, 'Denhanud 23': 2, 'Denhanud 31': 2, 'Denhanud 32': 2,
+        'Denmatra 1': 1, 'Denmatra 2': 1, 'Denmatra 3': 2, 'Satbravo': 2,
+        'Brigif 1': 1, 'Brigif 2': 1, 'Brigif 3': 1, 'Menarhanud 1': 1, 'Menarhanud 2': 1, 'Menarhanud 3': 1
+      },
+      E5: {
+        'Yonko 461': 2, 'Ki C 461': 1, 'Yonko 462': 2, 'Yonko 463': 2, 'Ki B 463': 1, 'Ki C 463': 1,
+        'Yonko 464': 2, 'Yonko 465': 2, 'Ki C 465': 1, 'Yonko 466': 2, 'Yonko 471': 2, 'Yonko 472': 2,
+        'Yonko 473': 2, 'Ki C 473': 1, 'Yonko 481': 2, 'Yonko 482': 2,
+        'Denhanud 11': 2, 'Denhanud 12': 2, 'Denhanud 14': 2, 'Denhanud 15': 2,
+        'Denhanud 21': 2, 'Denhanud 22': 2, 'Denhanud 23': 2, 'Denhanud 31': 2, 'Denhanud 32': 2,
+        'Denmatra 1': 1, 'Denmatra 2': 1, 'Denmatra 3': 2, 'Satbravo': 2,
+        'Brigif 1': 1, 'Brigif 2': 1, 'Brigif 3': 1, 'Menarhanud 1': 1, 'Menarhanud 2': 1, 'Menarhanud 3': 1
+      },
+      E6: {
+        'Yonko 464': 5, 'Yonko 481': 5,
+        'Denhanud 12': 1, 'Denhanud 14': 1, 'Denhanud 15': 1, 'Denhanud 21': 1, 'Denhanud 22': 1, 'Denhanud 23': 1,
+        'Denhanud 31': 5, 'Denhanud 32': 5,
+        'Denmatra 1': 1, 'Denmatra 2': 1, 'Denmatra 3': 5, 'Satbravo': 1,
+        'Brigif 1': 1, 'Brigif 2': 1, 'Brigif 3': 1, 'Menarhanud 1': 1, 'Menarhanud 2': 1, 'Menarhanud 3': 1
+      },
+      G1: { 'Denmatra 1': 10, 'Denmatra 2': 15, 'Denmatra 3': 10, 'Satbravo': 10 },
+      H1: { 'Yonko 464': 50, 'Yonko 481': 50, 'Denhanud 31': 50, 'Denhanud 32': 50, 'Denmatra 3': 50 },
+      I1: { 'Yonko 464': 50, 'Yonko 481': 50, 'Denhanud 31': 50, 'Denhanud 32': 50, 'Denmatra 3': 50 }
+    };
+
+    const LAMP_I_CB4_EXACT_ROWS = [
+      { kode: 'A1', kategori: 'A. Alpal Lain-lain', barang: 'PC Desktop', satuanBarang: 'Unit', alloc: { 'GUDIA': 1, 'GPUS': 1, 'STAF LOG': 2, 'SAT HARPAL': 1, 'STAF PERS': 1, 'STAF SOPS': 7, 'STAF SREN': 1, 'STAF SATPOM': 1, 'STAF ADA': 1, 'STAF PROGAR': 1, 'STAF SET': 1, 'STAF SAHLI': 1, 'OPS DENMA': 1, 'PERS DENMA': 1, 'URTU DENMA': 1, 'DEN INTEL': 1, 'STAF KOP': 1, 'MESS PRW KLN': 2, 'STAF IR': 1 } },
+      { kode: 'A2', kategori: 'A. Alpal Lain-lain', barang: 'Printer', satuanBarang: 'Unit', alloc: { 'GUDIA': 1, 'GPUS': 1, 'STAF LOG': 2, 'SAT HARPAL': 1, 'STAF PERS': 1, 'STAF SOPS': 3, 'STAF SREN': 1, 'STAF KU': 1, 'STAF SATPOM': 1, 'STAF ADA': 1, 'STAF PROGAR': 1, 'STAF PIA GAB.': 1, 'STAF SET': 1, 'STAF SAHLI': 1, 'OPS DENMA': 1, 'PERS DENMA': 1, 'URTU DENMA': 1, 'STAF KOP': 1, 'STAF IR': 1 } },
+      { kode: 'A3', kategori: 'A. Alpal Lain-lain', barang: 'Laptop', satuanBarang: 'Unit', alloc: { 'GUDIA': 1, 'STAF LOG': 3, 'STAF SOPS': 1, 'STAF SREN': 1, 'STAF KUM': 1, 'SAT KOM': 1, 'STAF SAHLI': 1 } },
+      { kode: 'A4', kategori: 'A. Alpal Lain-lain', barang: 'Layar Motorized 96" (244x244 cm)', satuanBarang: 'Unit', alloc: { 'STAF SREN': 1 } },
+      { kode: 'A5', kategori: 'A. Alpal Lain-lain', barang: 'Layar Tripod 84" (213x213 cm)', satuanBarang: 'Unit', alloc: { 'STAF SREN': 1 } },
+      { kode: 'A6', kategori: 'A. Alpal Lain-lain', barang: 'Scanner', satuanBarang: 'Unit', alloc: { 'STAF LOG': 1, 'STAF SOPS': 1, 'STAF SREN': 1 } },
+      { kode: 'A7', kategori: 'A. Alpal Lain-lain', barang: 'Web Camera (plus Microphone dan speaker)', satuanBarang: 'Unit', alloc: { 'STAF LOG': 1, 'STAF SREN': 1 } },
+      { kode: 'A8', kategori: 'A. Alpal Lain-lain', barang: 'LCD Projector 5000 Lumens', satuanBarang: 'Unit', alloc: { 'STAF SREN': 1 } },
+      { kode: 'A9', kategori: 'A. Alpal Lain-lain', barang: 'UPS', satuanBarang: 'Unit', alloc: { 'GPUS': 2, 'STAF LOG': 3, 'STAF SOPS': 3, 'STAF SREN': 1, 'STAF KU': 1, 'STAF KUM': 1, 'SAT KOM': 1, 'STAF SATPOM': 1, 'STAF PROGAR': 1, 'STAF SET': 1, 'OPS DENMA': 1, 'URTU DENMA': 1, 'MESS PRW KLN': 2, 'STAF IR': 1 } },
+      { kode: 'A10', kategori: 'A. Alpal Lain-lain', barang: 'Mesin Penghancur Kertas', satuanBarang: 'Unit', alloc: { 'GPUS': 1, 'STAF LOG': 1, 'SAT HARPAL': 1, 'STAF TER': 1, 'STAF PERS': 1, 'STAF SOPS': 1, 'STAF SREN': 1, 'STAF KOM': 1 } },
+      { kode: 'A11', kategori: 'A. Alpal Lain-lain', barang: 'Mesin Potong Rumput Dorong', satuanBarang: 'Unit', alloc: { 'GUDIA': 4 } },
+      { kode: 'A12', kategori: 'A. Alpal Lain-lain', barang: 'Mesin Potong Rumput Gendong', satuanBarang: 'Unit', alloc: { 'GUDIA': 2, 'GPUS': 1 } },
+      { kode: 'B1', kategori: 'B. Perlengkapan Lapangan', barang: 'Tenda DOME/Lengkung', satuanBarang: 'Bh', alloc: { 'GUDIA': 39 } },
+      { kode: 'B2', kategori: 'B. Perlengkapan Lapangan', barang: 'Velbed Alumunium', satuanBarang: 'Bh', alloc: { 'GUDIA': 700 } },
+      { kode: 'B3', kategori: 'B. Perlengkapan Lapangan', barang: 'Meja Kursi Lapangan Fiber', satuanBarang: 'Bh', alloc: { 'GUDIA': 168 } },
+      { kode: 'C1', kategori: 'C. Alat Dapur Lapangan', barang: 'Aldurlap 30 Item', satuanBarang: 'Set', alloc: { 'GUDIA': 27 } },
+      { kode: 'E1', kategori: 'E. Alat Pergudangan', barang: 'Hand Pallet Truck 3000 Kg', satuanBarang: 'Bh', alloc: { 'GUDIA': 4 } },
+      { kode: 'E2', kategori: 'E. Alat Pergudangan', barang: 'Rak Speed Lock 4 Tingkat', satuanBarang: 'Bh', alloc: { 'GPUS': 34, 'SAT HARPAL': 4, 'SAT KOM': 4 } },
+      { kode: 'E3', kategori: 'E. Alat Pergudangan', barang: 'Pallet Plastik', satuanBarang: 'Bh', alloc: { 'GUDIA': 24, 'GPUS': 85 } },
+      { kode: 'E4', kategori: 'E. Alat Pergudangan', barang: 'Toolkit', satuanBarang: 'Bh', alloc: { 'GUDIA': 2, 'GPUS': 1, 'ANG DENMA': 2 } },
+      { kode: 'E5', kategori: 'E. Alat Pergudangan', barang: 'Trolley Kap. 300 Kg', satuanBarang: 'Bh', alloc: { 'GUDIA': 5, 'GPUS': 9 } },
+      { kode: 'E6', kategori: 'E. Alat Pergudangan', barang: 'Part Cabinet 40 Drawer', satuanBarang: 'Bh', alloc: { 'GUDIA': 1, 'GPUS': 9, 'SAT HARPAL': 5, 'SAT KOM': 5 } },
+      { kode: 'F1', kategori: 'F. IPPSET', barang: 'IPPSET (Hitam)', satuanBarang: 'Set', alloc: { 'GUDIA': 200 } },
+      { kode: 'F2', kategori: 'F. IPPSET', barang: 'IPPSET (Olive Green)', satuanBarang: 'Set', alloc: { 'GUDIA': 50 } },
+      { kode: 'G1', kategori: 'G. Altimeter', barang: 'ALTIMETER', satuanBarang: 'Unit', alloc: { 'GUDIA': 5 } }
+    ];
+
+    function buildDefaultAllocations() {
+      const records = [];
+      const seenKeys = new Set();
+
+      MATERIIL_MASTER.forEach(mat => {
+        const exactMap = SHEET1_EXACT_ALLOCATIONS[mat.kode] || {};
+        Object.entries(exactMap).forEach(([satuanName, qty]) => {
+          if (qty > 0) {
+            const sObj = ALL_SATUAN_LIST.find(s => s.satuan === satuanName) || {
+              satuan: satuanName,
+              kelompok: 'SATUAN ATAS LAIN'
+            };
+            const id = `KALMAT__${sObj.satuan}__${mat.kode}`;
+            seenKeys.add(id);
+            records.push({
+              id,
+              sheetSource: 'KALMAT',
+              satuan: sObj.satuan,
+              kelompok: sObj.kelompok,
+              kode: mat.kode,
+              kategori: mat.kategori,
+              barang: mat.barang,
+              satuanBarang: mat.satuanBarang,
+              alokasi: qty,
+              terkirim: 0,
+              tanggal: '',
+              keterangan: '',
+              riwayat: []
+            });
+          }
+        });
+      });
+
+      LAMP_I_CB4_EXACT_ROWS.forEach(row => {
+        Object.entries(row.alloc).forEach(([satuanName, qty]) => {
+          if (qty > 0) {
+            const id = `KALMAT__${satuanName}__${row.kode}`;
+            if (!seenKeys.has(id)) {
+              seenKeys.add(id);
+              records.push({
+                id,
+                sheetSource: 'KALMAT',
+                satuan: satuanName,
+                kelompok: 'LAMP I CB4 (STAF & GUDANG)',
+                kode: row.kode,
+                kategori: row.kategori,
+                barang: row.barang,
+                satuanBarang: row.satuanBarang,
+                alokasi: qty,
+                terkirim: 0,
+                tanggal: '',
+                keterangan: '',
+                riwayat: []
+              });
+            }
+          }
+        });
+      });
+
+      return records;
+    }
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT & LOCAL STORAGE
+    // =========================================================================
+    let appData = [];
+    let currentSheetSource = 'KALMAT';
+    let currentTab = 'alokasi';
+    let filterGroup = 'SEMUA';
+    let filterSatuan = 'SEMUA';
+    let filterKategori = 'SEMUA';
+    let filterStatus = 'ALL';
+    let filterSearch = '';
+    let visibleLimit = 30;
+    let rekapSubMode = 'PERSATUAN';
+    let rekapFilterGroup = 'SEMUA';
+    let rekapFilterSatuan = 'SEMUA';
+    let rekapFilterKategori = 'SEMUA';
+    let rekapFilterStatus = 'ALL';
+    let rekapFilterSearch = '';
+    let waMode = 'AKAN_DIKIRIM';
+    let waPlanSelection = {};
+    let autoSyncEnabled = true;
+    let autoSyncTimer = null;
+
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(box._timer);
+      box._timer = setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    function loadAppData() {
+      const defaults = buildDefaultAllocations();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('korpasgat_bekal_ta2026_kalmat_v1');
+        if (raw) {
+          const saved = JSON.parse(raw);
+          if (Array.isArray(saved) && saved.length > 0) {
+            const savedMap = new Map(saved.map(item => [item.id, item]));
+            defaults.forEach(def => {
+              const prev = savedMap.get(def.id);
+              if (prev) {
+                def.terkirim = Math.min(def.alokasi, Math.max(0, Number(prev.terkirim) || 0));
+                def.tanggal = prev.tanggal || '';
+                def.keterangan = prev.keterangan || '';
+                def.riwayat = Array.isArray(prev.riwayat) ? prev.riwayat : [];
+              }
+            });
+          }
+        }
+      } catch (err) {
+        console.warn('Gagal membaca cache lokal:', err);
+      }
+      appData = defaults;
+    }
+
+    function saveAppData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (err) {
+        console.warn('Gagal menyimpan cache lokal:', err);
+      }
+    }
+
+    function refreshGroupChips() {
+      const container = document.getElementById('group-chips-row');
+      if (!container) return;
+      const groups = ['SEMUA', ...SATUAN_GROUPS.map(g => g.kelompok)];
+      container.innerHTML = groups.map(grp => `
+        <button onclick="selectGroupFilter('${escapeHTML(grp)}')" class="group-chip ${filterGroup === grp ? 'active' : ''}">
+          ${escapeHTML(grp)}
+        </button>
+      `).join('');
+    }
+
+    function selectGroupFilter(grp) {
+      filterGroup = grp;
+      filterSatuan = 'SEMUA';
+      visibleLimit = 30;
+      refreshGroupChips();
+      populateSatuanDropdowns();
+      populateKategoriDropdown();
+      renderAllocationList();
+    }
+
+    function populateSatuanDropdowns() {
+      const selFilter = document.getElementById('filter-satuan');
+      const selWA = document.getElementById('wa-satuan');
+      let allowedSatuan = [];
+
+      if (filterGroup === 'SEMUA') {
+        const seen = new Set();
+        ALL_SATUAN_LIST.forEach(s => {
+          if (s.satuan !== 'Sisa / Cadangan' && !seen.has(s.satuan)) {
+            seen.add(s.satuan);
+            allowedSatuan.push(s.satuan);
+          }
+        });
+      } else {
+        const grpObj = SATUAN_GROUPS.find(g => g.kelompok === filterGroup);
+        allowedSatuan = grpObj ? grpObj.satuan : [];
+      }
+
+      if (selFilter) {
+        selFilter.innerHTML = `<option value="SEMUA">Semua Satuan (${allowedSatuan.length})</option>` +
+          allowedSatuan.map(s => `<option value="${escapeHTML(s)}" ${filterSatuan === s ? 'selected' : ''}>${escapeHTML(s)}</option>`).join('');
+      }
+
+      if (selWA) {
+        const prevWA = selWA.value;
+        const allUniqueSatuan = [];
+        const seenWA = new Set();
+        ALL_SATUAN_LIST.forEach(s => {
+          if (s.satuan !== 'Sisa / Cadangan' && !seenWA.has(s.satuan)) {
+            seenWA.add(s.satuan);
+            allUniqueSatuan.push(s.satuan);
+          }
+        });
+        selWA.innerHTML = allUniqueSatuan.map(s => `<option value="${escapeHTML(s)}" ${prevWA === s ? 'selected' : ''}>${escapeHTML(s)}</option>`).join('');
+      }
+    }
+
+    function populateKategoriDropdown() {
+      const sel = document.getElementById('filter-kategori');
+      if (!sel) return;
+      const cats = Array.from(new Set(MATERIIL_MASTER.map(m => m.kategori)));
+      sel.innerHTML = `<option value="SEMUA">Semua Kategori (${cats.length})</option>` +
+        cats.map(c => `<option value="${escapeHTML(c)}" ${filterKategori === c ? 'selected' : ''}>${escapeHTML(c)}</option>`).join('');
+    }
+
+    function onSatuanFilterChange() {
+      filterSatuan = document.getElementById('filter-satuan').value;
+      visibleLimit = 30;
+      renderAllocationList();
+    }
+
+    function onKategoriFilterChange() {
+      filterKategori = document.getElementById('filter-kategori').value;
+      visibleLimit = 30;
+      renderAllocationList();
+    }
+
+    function onSearchFilterInput() {
+      filterSearch = document.getElementById('filter-search').value.trim().toLowerCase();
+      visibleLimit = 30;
+      renderAllocationList();
+    }
+
+    function setStatusFilter(st) {
+      filterStatus = st;
+      visibleLimit = 30;
+      document.querySelectorAll('.status-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.status === st);
+      });
+      renderAllocationList();
+    }
+
+    function resetFilters() {
+      filterGroup = 'SEMUA';
+      filterSatuan = 'SEMUA';
+      filterKategori = 'SEMUA';
+      filterStatus = 'ALL';
+      filterSearch = '';
+      visibleLimit = 30;
+      const searchEl = document.getElementById('filter-search');
+      if (searchEl) searchEl.value = '';
+      refreshGroupChips();
+      populateSatuanDropdowns();
+      populateKategoriDropdown();
+      setStatusFilter('ALL');
+    }
+
+    function getFilteredItems() {
+      const grpObj = filterGroup !== 'SEMUA' ? SATUAN_GROUPS.find(g => g.kelompok === filterGroup) : null;
+      const grpSet = grpObj ? new Set(grpObj.satuan) : null;
+
+      return appData.filter(item => {
+        if (item.sheetSource !== currentSheetSource) return false;
+        if (grpSet && !grpSet.has(item.satuan) && item.kelompok !== filterGroup) return false;
+        if (filterSatuan !== 'SEMUA' && item.satuan !== filterSatuan) return false;
+        if (filterKategori !== 'SEMUA' && item.kategori !== filterKategori) return false;
+
+        if (filterStatus === 'PENDING' && item.terkirim > 0) return false;
+        if (filterStatus === 'PARTIAL' && (item.terkirim <= 0 || item.terkirim >= item.alokasi)) return false;
+        if (filterStatus === 'DONE' && item.terkirim < item.alokasi) return false;
+
+        if (filterSearch) {
+          const hay = `${item.barang} ${item.satuan} ${item.kelompok} ${item.kategori} ${item.keterangan}`.toLowerCase();
+          if (!hay.includes(filterSearch)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderAllocationList() {
+      const items = getFilteredItems();
+      const totalAlloc = items.reduce((sum, i) => sum + i.alokasi, 0);
+      const totalSent = items.reduce((sum, i) => sum + i.terkirim, 0);
+      const totalRemain = Math.max(0, totalAlloc - totalSent);
+      const pct = totalAlloc > 0 ? Math.round((totalSent / totalAlloc) * 100) : 0;
+
+      document.getElementById('kpi-total').textContent = totalAlloc.toLocaleString('id-ID');
+      document.getElementById('kpi-sent').textContent = totalSent.toLocaleString('id-ID');
+      document.getElementById('kpi-remain').textContent = totalRemain.toLocaleString('id-ID');
+      document.getElementById('kpi-percent').textContent = `${pct}%`;
+      document.getElementById('kpi-bar').style.width = `${pct}%`;
+
+      const banner = document.getElementById('satuan-banner');
+      if (filterSatuan !== 'SEMUA') {
+        banner.classList.remove('hidden');
+        document.getElementById('satuan-banner-title').textContent = `TUJUAN: ${filterSatuan.toUpperCase()}`;
+        document.getElementById('satuan-banner-sub').textContent = `${items.length} jenis materiil • Terkirim ${totalSent} dari ${totalAlloc} unit/set`;
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      const slice = items.slice(0, visibleLimit);
+      document.getElementById('list-count-info').textContent = `Menampilkan ${slice.length} dari ${items.length} alokasi`;
+
+      const loadMoreBtn = document.getElementById('btn-load-more');
+      if (items.length > visibleLimit) {
+        loadMoreBtn.classList.remove('hidden');
+      } else {
+        loadMoreBtn.classList.add('hidden');
+      }
+
+      const container = document.getElementById('allocation-list');
+      if (slice.length === 0) {
+        container.innerHTML = `<div class="card-surface" style="text-align:center;padding:24px;color:#94a3b8;font-size:12px;">Tidak ada data alokasi yang cocok dengan filter saat ini.</div>`;
+        return;
+      }
+
+      container.innerHTML = slice.map(item => {
+        const sisa = Math.max(0, item.alokasi - item.terkirim);
+        const isDone = item.terkirim >= item.alokasi && item.alokasi > 0;
+        const isPartial = item.terkirim > 0 && item.terkirim < item.alokasi;
+        const cardCls = isDone ? 'complete' : (isPartial ? 'partial' : '');
+        const badgeCls = isDone ? 'done' : (isPartial ? 'step' : 'pending');
+        const badgeTxt = isDone ? 'TERKIRIM SEMUA' : (isPartial ? `BERTAHAP (${item.terkirim}/${item.alokasi})` : 'BELUM KIRIM');
+
+        const riwayatHtml = (item.riwayat && item.riwayat.length > 0)
+          ? `<div class="riwayat-box">Riwayat Tahap: ${item.riwayat.map((r, idx) => `Tahap ${idx + 1}: +${r.qty} (${r.tgl || '-'})`).join(' • ')}</div>`
+          : '';
+
+        return `
+          <div class="item-card ${cardCls}">
+            <div class="item-top">
+              <div>
+                <div class="item-tags">
+                  <span class="tag-satuan">${escapeHTML(item.satuan)}</span>
+                  <span class="tag-kategori">${escapeHTML(item.kategori)}</span>
+                </div>
+                <div class="item-title">${escapeHTML(item.barang)}</div>
+              </div>
+              <span class="status-badge ${badgeCls}">${badgeTxt}</span>
+            </div>
+
+            <div class="qty-metrics">
+              <div>
+                <div class="qty-metric-label">Alokasi</div>
+                <div class="qty-metric-val mono">${item.alokasi} <span style="font-size:10px;font-weight:600;color:#94a3b8;">${escapeHTML(item.satuanBarang)}</span></div>
+              </div>
+              <div>
+                <div class="qty-metric-label">Terkirim</div>
+                <div class="qty-metric-val mono text-emerald">${item.terkirim}</div>
+              </div>
+              <div>
+                <div class="qty-metric-label">Sisa</div>
+                <div class="qty-metric-val mono text-rose">${sisa}</div>
+              </div>
+            </div>
+
+            <div class="step-controls">
+              <button onclick="stepDelivery('${escapeHTML(item.id)}', 1)" class="btn-step">+1</button>
+              <button onclick="stepDelivery('${escapeHTML(item.id)}', 2)" class="btn-step">+2</button>
+              <button onclick="stepDelivery('${escapeHTML(item.id)}', 3)" class="btn-step">+3</button>
+              <button onclick="stepDeliveryAll('${escapeHTML(item.id)}')" class="btn-step btn-step-all">Semua</button>
+              <input type="number" min="0" max="${item.alokasi}" value="${item.terkirim}" onchange="setManualDelivery('${escapeHTML(item.id)}', this.value)" class="manual-qty-input mono" title="Input jumlah terkirim manual" />
+              <button onclick="resetSingleDelivery('${escapeHTML(item.id)}')" class="btn-step btn-step-reset" title="Reset ke 0">0</button>
+            </div>
+
+            <div class="meta-inputs-grid">
+              <div>
+                <label class="form-label">Tgl Pengiriman</label>
+                <input type="date" value="${escapeHTML(item.tanggal || '')}" onchange="updateItemMeta('${escapeHTML(item.id)}', 'tanggal', this.value)" class="form-control" />
+              </div>
+              <div>
+                <label class="form-label">Keterangan</label>
+                <input type="text" value="${escapeHTML(item.keterangan || '')}" placeholder="Tahap 1/2/3, No BA, Ekspedisi..." onchange="updateItemMeta('${escapeHTML(item.id)}', 'keterangan', this.value)" class="form-control" />
+              </div>
+            </div>
+
+            ${riwayatHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function loadMoreItems() {
+      visibleLimit += 40;
+      renderAllocationList();
+    }
+
+    function stepDelivery(id, delta) {
+      const item = appData.find(x => x.id === id);
+      if (!item) return;
+      const prev = item.terkirim;
+      const next = Math.min(item.alokasi, Math.max(0, prev + delta));
+      const added = next - prev;
+      if (added <= 0) {
+        showToast('Jumlah alokasi sudah terkirim semua.');
+        return;
+      }
+      item.terkirim = next;
+      if (!item.tanggal) item.tanggal = getTodayISO();
+      item.riwayat = item.riwayat || [];
+      item.riwayat.push({ qty: added, tgl: item.tanggal });
+      saveAppData();
+      renderAllocationList();
+      showToast(`+${added} ${item.satuanBarang} ${item.barang} (${item.satuan})`);
+    }
+
+    function stepDeliveryAll(id) {
+      const item = appData.find(x => x.id === id);
+      if (!item) return;
+      const sisa = item.alokasi - item.terkirim;
+      if (sisa <= 0) return;
+      stepDelivery(id, sisa);
+    }
+
+    function setManualDelivery(id, val) {
+      const item = appData.find(x => x.id === id);
+      if (!item) return;
+      const num = Math.min(item.alokasi, Math.max(0, parseInt(val, 10) || 0));
+      const diff = num - item.terkirim;
+      item.terkirim = num;
+      if (num > 0 && !item.tanggal) item.tanggal = getTodayISO();
+      if (diff > 0) {
+        item.riwayat = item.riwayat || [];
+        item.riwayat.push({ qty: diff, tgl: item.tanggal || getTodayISO() });
+      }
+      saveAppData();
+      renderAllocationList();
+    }
+
+    function resetSingleDelivery(id) {
+      const item = appData.find(x => x.id === id);
+      if (!item) return;
+      item.terkirim = 0;
+      item.riwayat = [];
+      saveAppData();
+      renderAllocationList();
+      showToast(`Status ${item.barang} (${item.satuan}) direset ke 0.`);
+    }
+
+    function updateItemMeta(id, field, value) {
+      const item = appData.find(x => x.id === id);
+      if (!item) return;
+      item[field] = value;
+      saveAppData();
+    }
+
+    function markAllFilteredSent() {
+      const items = getFilteredItems();
+      const today = getTodayISO();
+      let updated = 0;
+      items.forEach(item => {
+        const sisa = item.alokasi - item.terkirim;
+        if (sisa > 0) {
+          item.terkirim = item.alokasi;
+          if (!item.tanggal) item.tanggal = today;
+          item.riwayat = item.riwayat || [];
+          item.riwayat.push({ qty: sisa, tgl: item.tanggal });
+          updated++;
+        }
+      });
+      saveAppData();
+      renderAllocationList();
+      showToast(`${updated} jenis materiil ditandai terkirim semua.`);
+    }
+
+    // =========================================================================
+    // 4. TAB NAVIGATION & REKAPITULASI
+    // =========================================================================
+    function switchTab(tabName) {
+      currentTab = tabName;
+      ['alokasi', 'rekap', 'wa', 'sync'].forEach(t => {
+        const viewEl = document.getElementById(`view-${t}`);
+        if (viewEl) {
+          if (t === tabName) {
+            viewEl.classList.remove('hidden');
+            viewEl.style.display = 'flex';
+          } else {
+            viewEl.classList.add('hidden');
+            viewEl.style.display = 'none';
+          }
+        }
+      });
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+
+      if (tabName === 'alokasi') renderAllocationList();
+      if (tabName === 'rekap') {
+        refreshRekapGroupChips();
+        populateRekapDropdowns();
+        renderRekapList();
+      }
+      if (tabName === 'wa') onWASatuanChange();
+    }
+
+    function refreshRekapGroupChips() {
+      const container = document.getElementById('rekap-group-chips-row');
+      if (!container) return;
+      const groups = ['SEMUA', ...SATUAN_GROUPS.map(g => g.kelompok)];
+      container.innerHTML = groups.map(grp => `
+        <button onclick="selectRekapGroupFilter('${escapeHTML(grp)}')" class="group-chip ${rekapFilterGroup === grp ? 'active' : ''}">
+          ${escapeHTML(grp)}
+        </button>
+      `).join('');
+    }
+
+    function selectRekapGroupFilter(grp) {
+      rekapFilterGroup = grp;
+      rekapFilterSatuan = 'SEMUA';
+      refreshRekapGroupChips();
+      populateRekapDropdowns();
+      renderRekapList();
+    }
+
+    function populateRekapDropdowns() {
+      const selSat = document.getElementById('rekap-filter-satuan');
+      const selKat = document.getElementById('rekap-filter-kategori');
+      let allowedSatuan = [];
+
+      if (rekapFilterGroup === 'SEMUA') {
+        const seen = new Set();
+        ALL_SATUAN_LIST.forEach(s => {
+          if (s.satuan !== 'Sisa / Cadangan' && !seen.has(s.satuan)) {
+            seen.add(s.satuan);
+            allowedSatuan.push(s.satuan);
+          }
+        });
+      } else {
+        const grpObj = SATUAN_GROUPS.find(g => g.kelompok === rekapFilterGroup);
+        allowedSatuan = grpObj ? grpObj.satuan : [];
+      }
+
+      if (selSat) {
+        selSat.innerHTML = `<option value="SEMUA">Semua Satuan (${allowedSatuan.length})</option>` +
+          allowedSatuan.map(s => `<option value="${escapeHTML(s)}" ${rekapFilterSatuan === s ? 'selected' : ''}>${escapeHTML(s)}</option>`).join('');
+      }
+
+      if (selKat) {
+        const cats = Array.from(new Set(MATERIIL_MASTER.map(m => m.kategori)));
+        selKat.innerHTML = `<option value="SEMUA">Semua Kategori (${cats.length})</option>` +
+          cats.map(c => `<option value="${escapeHTML(c)}" ${rekapFilterKategori === c ? 'selected' : ''}>${escapeHTML(c)}</option>`).join('');
+      }
+    }
+
+    function onRekapSatuanFilterChange() {
+      rekapFilterSatuan = document.getElementById('rekap-filter-satuan')?.value || 'SEMUA';
+      renderRekapList();
+    }
+
+    function onRekapKategoriFilterChange() {
+      rekapFilterKategori = document.getElementById('rekap-filter-kategori')?.value || 'SEMUA';
+      renderRekapList();
+    }
+
+    function onRekapSearchInput() {
+      rekapFilterSearch = (document.getElementById('rekap-search-satuan')?.value || '').trim().toLowerCase();
+      renderRekapList();
+    }
+
+    function setRekapStatusFilter(st) {
+      rekapFilterStatus = st;
+      document.querySelectorAll('.rekap-status-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.rekapstatus === st);
+      });
+      renderRekapList();
+    }
+
+    function resetRekapFilters() {
+      rekapFilterGroup = 'SEMUA';
+      rekapFilterSatuan = 'SEMUA';
+      rekapFilterKategori = 'SEMUA';
+      rekapFilterStatus = 'ALL';
+      rekapFilterSearch = '';
+      const searchEl = document.getElementById('rekap-search-satuan');
+      if (searchEl) searchEl.value = '';
+      refreshRekapGroupChips();
+      populateRekapDropdowns();
+      setRekapStatusFilter('ALL');
+    }
+
+    function setRekapSubMode(mode) {
+      rekapSubMode = mode;
+      document.querySelectorAll('.rekap-mode-btn').forEach(btn => {
+        const active = btn.dataset.rekapmode === mode;
+        btn.style.backgroundColor = active ? '#f59e0b' : 'transparent';
+        btn.style.color = active ? '#0b0f0c' : '#94a3b8';
+        btn.style.fontWeight = active ? '800' : '700';
+      });
+      const satControls = document.getElementById('rekap-satuan-controls');
+      if (satControls) satControls.classList.toggle('hidden', mode !== 'PERSATUAN');
+      renderRekapList();
+    }
+
+    function jumpToSatuanAlokasi(satuanName) {
+      filterGroup = 'SEMUA';
+      filterSatuan = satuanName;
+      filterKategori = 'SEMUA';
+      filterStatus = 'ALL';
+      refreshGroupChips();
+      populateSatuanDropdowns();
+      populateKategoriDropdown();
+      setStatusFilter('ALL');
+      switchTab('alokasi');
+    }
+
+    function goToWAWithSatuan(satuanOverride) {
+      const targetSat = satuanOverride || (filterSatuan !== 'SEMUA' ? filterSatuan : null);
+      switchTab('wa');
+      if (targetSat) {
+        const waSel = document.getElementById('wa-satuan');
+        if (waSel) {
+          waSel.value = targetSat;
+          onWASatuanChange();
+        }
+      }
+    }
+
+    function renderRekapList() {
+      const listEl = document.getElementById('rekap-items-list');
+      if (!listEl) return;
+      const sheetRows = appData.filter(i => i.sheetSource === 'KALMAT');
+
+      if (rekapSubMode === 'PERBARANG') {
+        listEl.innerHTML = MATERIIL_MASTER.map(mat => {
+          const rows = sheetRows.filter(r => r.kode === mat.kode);
+          const totAlloc = rows.reduce((s, r) => s + r.alokasi, 0);
+          const totSent = rows.reduce((s, r) => s + r.terkirim, 0);
+          const totRemain = Math.max(0, totAlloc - totSent);
+          const pct = totAlloc > 0 ? Math.round((totSent / totAlloc) * 100) : 0;
+
+          return `
+            <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:12px;padding:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+                <div>
+                  <div style="font-size:10px;color:#94a3b8;font-weight:700;">${escapeHTML(mat.kategori)}</div>
+                  <div style="font-size:13px;font-weight:800;color:#fff;">${escapeHTML(mat.barang)}</div>
+                </div>
+                <span class="mono" style="font-size:11px;font-weight:800;color:#fbbf24;">${pct}%</span>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;font-size:11px;">
+                <div style="background:var(--bg-input);padding:5px;border-radius:8px;">
+                  <div style="color:#94a3b8;font-size:10px;">Total</div>
+                  <div class="mono" style="font-weight:800;">${totAlloc} ${escapeHTML(mat.satuanBarang)}</div>
+                </div>
+                <div style="background:var(--bg-input);padding:5px;border-radius:8px;">
+                  <div style="color:#94a3b8;font-size:10px;">Terkirim</div>
+                  <div class="mono text-emerald" style="font-weight:800;">${totSent}</div>
+                </div>
+                <div style="background:var(--bg-input);padding:5px;border-radius:8px;">
+                  <div style="color:#94a3b8;font-size:10px;">Belum</div>
+                  <div class="mono text-rose" style="font-weight:800;">${totRemain}</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+        return;
+      }
+
+      // REKAP PER SATUAN TUJUAN (Menggunakan filter yang sama persis dengan Alokasi & Kirim)
+      const grpObj = rekapFilterGroup !== 'SEMUA' ? SATUAN_GROUPS.find(g => g.kelompok === rekapFilterGroup) : null;
+      const grpSet = grpObj ? new Set(grpObj.satuan) : null;
+
+      const satuanMap = new Map();
+      sheetRows.forEach(item => {
+        if (grpSet && !grpSet.has(item.satuan) && item.kelompok !== rekapFilterGroup) return;
+        if (rekapFilterSatuan !== 'SEMUA' && item.satuan !== rekapFilterSatuan) return;
+        if (rekapFilterKategori !== 'SEMUA' && item.kategori !== rekapFilterKategori) return;
+
+        if (rekapFilterStatus === 'PENDING' && item.terkirim > 0) return;
+        if (rekapFilterStatus === 'PARTIAL' && (item.terkirim <= 0 || item.terkirim >= item.alokasi)) return;
+        if (rekapFilterStatus === 'DONE' && item.terkirim < item.alokasi) return;
+
+        if (rekapFilterSearch) {
+          const hay = `${item.barang} ${item.satuan} ${item.kelompok} ${item.kategori} ${item.keterangan}`.toLowerCase();
+          if (!hay.includes(rekapFilterSearch)) return;
+        }
+
+        if (!satuanMap.has(item.satuan)) {
+          satuanMap.set(item.satuan, {
+            satuan: item.satuan,
+            kelompok: item.kelompok,
+            items: [],
+            totalAlokasi: 0,
+            totalTerkirim: 0,
+            totalBelum: 0
+          });
+        }
+        const entry = satuanMap.get(item.satuan);
+        entry.items.push(item);
+        entry.totalAlokasi += item.alokasi;
+        entry.totalTerkirim += item.terkirim;
+        entry.totalBelum += Math.max(0, item.alokasi - item.terkirim);
+      });
+
+      const satuanEntries = Array.from(satuanMap.values());
+
+      if (satuanEntries.length === 0) {
+        listEl.innerHTML = `<div style="text-align:center;padding:20px;color:#94a3b8;font-size:12px;">Tidak ada data rekap satuan yang cocok dengan filter saat ini.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = satuanEntries.map(st => {
+        const pct = st.totalAlokasi > 0 ? Math.round((st.totalTerkirim / st.totalAlokasi) * 100) : 0;
+        const rowsHtml = st.items.map((it, idx) => {
+          const sisa = Math.max(0, it.alokasi - it.terkirim);
+          const statusColor = sisa === 0 ? '#34d399' : (it.terkirim > 0 ? '#fbbf24' : '#fda4af');
+          return `
+            <tr style="border-top:1px solid var(--border-color);">
+              <td style="padding:6px 4px;color:#cbd5e1;font-size:11px;">${idx + 1}. ${escapeHTML(it.barang)}</td>
+              <td class="mono" style="padding:6px 4px;text-align:right;font-weight:700;font-size:11px;">${it.alokasi}</td>
+              <td class="mono text-emerald" style="padding:6px 4px;text-align:right;font-weight:700;font-size:11px;">${it.terkirim}</td>
+              <td class="mono" style="padding:6px 4px;text-align:right;font-weight:800;font-size:11px;color:${statusColor};">${sisa}</td>
+              <td style="padding:6px 4px;text-align:right;font-size:10px;color:#94a3b8;">${escapeHTML(it.satuanBarang)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        return `
+          <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+              <div>
+                <span class="tag-satuan">${escapeHTML(st.satuan)}</span>
+                <span class="tag-kategori" style="margin-left:4px;">${escapeHTML(st.kelompok)}</span>
+                <div style="font-size:11px;color:#94a3b8;margin-top:4px;">${st.items.length} jenis materiil dialokasikan</div>
+              </div>
+              <span class="mono" style="font-size:12px;font-weight:800;color:#fbbf24;">${pct}%</span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;background:var(--bg-input);padding:7px;border-radius:10px;border:1px solid var(--border-color);">
+              <div>
+                <div style="font-size:10px;color:#94a3b8;">Jumlah Total</div>
+                <div class="mono" style="font-size:13px;font-weight:800;color:#fff;">${st.totalAlokasi}</div>
+              </div>
+              <div>
+                <div style="font-size:10px;color:#94a3b8;">Sudah Terkirim</div>
+                <div class="mono text-emerald" style="font-size:13px;font-weight:800;">${st.totalTerkirim}</div>
+              </div>
+              <div>
+                <div style="font-size:10px;color:#94a3b8;">Belum Terkirim</div>
+                <div class="mono text-rose" style="font-size:13px;font-weight:800;">${st.totalBelum}</div>
+              </div>
+            </div>
+
+            <div style="overflow-x:auto;">
+              <table style="width:100%;border-collapse:collapse;">
+                <thead>
+                  <tr style="font-size:10px;color:#94a3b8;text-transform:uppercase;">
+                    <th style="text-align:left;padding:4px;">Nama Barang</th>
+                    <th style="text-align:right;padding:4px;">Total</th>
+                    <th style="text-align:right;padding:4px;">Kirim</th>
+                    <th style="text-align:right;padding:4px;">Belum</th>
+                    <th style="text-align:right;padding:4px;">Sat</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:2px;">
+              <button onclick="jumpToSatuanAlokasi('${escapeHTML(st.satuan)}')" class="btn-secondary" style="padding:7px 8px;font-size:11px;">Input Pengiriman</button>
+              <button onclick="goToWAWithSatuan('${escapeHTML(st.satuan)}')" class="btn-primary" style="padding:7px 8px;font-size:11px;">Kirim Info WA</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. GENERATOR PESAN WHATSAPP
+    // =========================================================================
+    function setWAMode(mode) {
+      waMode = mode;
+      document.querySelectorAll('.wa-mode-btn').forEach(btn => {
+        const active = btn.dataset.wamode === mode;
+        btn.style.backgroundColor = active ? '#f59e0b' : 'transparent';
+        btn.style.color = active ? '#0b0f0c' : '#94a3b8';
+        btn.style.fontWeight = active ? '800' : '700';
+      });
+      const checklistBox = document.getElementById('wa-plan-checklist-box');
+      if (checklistBox) checklistBox.classList.toggle('hidden', mode !== 'AKAN_DIKIRIM');
+      generateWAText();
+    }
+
+    function onWASatuanChange() {
+      const sat = document.getElementById('wa-satuan')?.value;
+      const items = appData.filter(i => i.sheetSource === 'KALMAT' && i.satuan === sat);
+      waPlanSelection = {};
+      items.forEach(it => {
+        const sisa = it.alokasi - it.terkirim;
+        if (sisa > 0) waPlanSelection[it.id] = { checked: true, qty: sisa };
+      });
+      renderWAPlanChecklist(items);
+      generateWAText();
+    }
+
+    function renderWAPlanChecklist(items) {
+      const listEl = document.getElementById('wa-plan-list');
+      if (!listEl) return;
+      const remainingItems = items.filter(it => (it.alokasi - it.terkirim) > 0);
+      if (remainingItems.length === 0) {
+        listEl.innerHTML = `<div style="font-size:11px;color:#34d399;padding:6px;">Semua alokasi untuk satuan ini sudah terkirim lengkap.</div>`;
+        return;
+      }
+      listEl.innerHTML = remainingItems.map(it => {
+        const sisa = it.alokasi - it.terkirim;
+        const sel = waPlanSelection[it.id] || { checked: true, qty: sisa };
+        return `
+          <div class="wa-checklist-item">
+            <label style="display:flex;align-items:center;gap:8px;font-size:12px;flex:1;cursor:pointer;">
+              <input type="checkbox" ${sel.checked ? 'checked' : ''} onchange="toggleWAPlanItem('${escapeHTML(it.id)}', this.checked, ${sisa})" />
+              <span>${escapeHTML(it.barang)} <span class="text-muted">(Sisa: ${sisa} ${escapeHTML(it.satuanBarang)})</span></span>
+            </label>
+            <input type="number" min="1" max="${sisa}" value="${sel.qty}" onchange="updateWAPlanQty('${escapeHTML(it.id)}', this.value, ${sisa})" class="manual-qty-input mono" style="width:58px;padding:4px;" />
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleWAPlanItem(id, checked, maxSisa) {
+      if (!waPlanSelection[id]) waPlanSelection[id] = { checked, qty: maxSisa };
+      waPlanSelection[id].checked = checked;
+      generateWAText();
+    }
+
+    function updateWAPlanQty(id, val, maxSisa) {
+      const qty = Math.min(maxSisa, Math.max(1, parseInt(val, 10) || 1));
+      if (!waPlanSelection[id]) waPlanSelection[id] = { checked: true, qty };
+      waPlanSelection[id].qty = qty;
+      generateWAText();
+    }
+
+    function selectAllWAPlan() {
+      const sat = document.getElementById('wa-satuan')?.value;
+      const items = appData.filter(i => i.sheetSource === 'KALMAT' && i.satuan === sat);
+      items.forEach(it => {
+        const sisa = it.alokasi - it.terkirim;
+        if (sisa > 0) waPlanSelection[it.id] = { checked: true, qty: sisa };
+      });
+      renderWAPlanChecklist(items);
+      generateWAText();
+    }
+
+    function clearAllWAPlan() {
+      Object.keys(waPlanSelection).forEach(k => { waPlanSelection[k].checked = false; });
+      const sat = document.getElementById('wa-satuan')?.value;
+      const items = appData.filter(i => i.sheetSource === 'KALMAT' && i.satuan === sat);
+      renderWAPlanChecklist(items);
+      generateWAText();
+    }
+
+    function generateWAText() {
+      const sat = document.getElementById('wa-satuan')?.value || '-';
+      const tgl = document.getElementById('wa-tanggal')?.value || getTodayISO();
+      const note = document.getElementById('wa-note')?.value.trim() || '';
+      const items = appData.filter(i => i.sheetSource === 'KALMAT' && i.satuan === sat);
+
+      let lines = [];
+      if (waMode === 'AKAN_DIKIRIM') {
+        lines.push(`*INFO RENCANA PENGIRIMAN MATERIIL BEKAL TA 2026*`);
+        lines.push(`*Satuan Tujuan:* ${sat}`);
+        lines.push(`*Rencana Kirim:* ${tgl}`);
+        if (note) lines.push(`*Catatan/Angkutan:* ${note}`);
+        lines.push(`----------------------------------------`);
+        let idx = 1;
+        items.forEach(it => {
+          const sel = waPlanSelection[it.id];
+          if (sel && sel.checked && sel.qty > 0) {
+            lines.push(`${idx++}. ${it.barang}: *${sel.qty} ${it.satuanBarang}* (Alokasi: ${it.alokasi}, Terkirim: ${it.terkirim})`);
+          }
+        });
+        if (idx === 1) lines.push(`_(Belum ada barang yang dicentang untuk dikirim)_`);
+        lines.push(`----------------------------------------`);
+        lines.push(`Mohon kesiapan personel penerima di satuan. Terima kasih.`);
+      } else if (waMode === 'SUDAH_DIKIRIM') {
+        lines.push(`*LAPORAN PENGIRIMAN MATERIIL BEKAL TA 2026*`);
+        lines.push(`*Satuan Tujuan:* ${sat}`);
+        lines.push(`*Tanggal Laporan:* ${tgl}`);
+        if (note) lines.push(`*Keterangan:* ${note}`);
+        lines.push(`----------------------------------------`);
+        let idx = 1;
+        items.filter(it => it.terkirim > 0).forEach(it => {
+          const sisa = Math.max(0, it.alokasi - it.terkirim);
+          lines.push(`${idx++}. ${it.barang}: Terkirim *${it.terkirim}/${it.alokasi} ${it.satuanBarang}* (Sisa: ${sisa})${it.keterangan ? ` [${it.keterangan}]` : ''}`);
+        });
+        if (idx === 1) lines.push(`_(Belum ada materiil yang tercatat terkirim)_`);
+      } else {
+        const totA = items.reduce((s, x) => s + x.alokasi, 0);
+        const totT = items.reduce((s, x) => s + x.terkirim, 0);
+        const totS = Math.max(0, totA - totT);
+        lines.push(`*REKAP STATUS ALOKASI BEKAL TA 2026*`);
+        lines.push(`*Satuan Tujuan:* ${sat}`);
+        lines.push(`*Total Alokasi:* ${totA} | *Terkirim:* ${totT} | *Belum:* ${totS}`);
+        lines.push(`----------------------------------------`);
+        items.forEach((it, idx) => {
+          const sisa = Math.max(0, it.alokasi - it.terkirim);
+          lines.push(`${idx + 1}. ${it.barang} -> Total: ${it.alokasi}, Kirim: ${it.terkirim}, Belum: ${sisa} ${it.satuanBarang}`);
+        });
+      }
+
+      const text = lines.join('\n');
+      const preview = document.getElementById('wa-preview');
+      if (preview) preview.value = text;
+      const charEl = document.getElementById('wa-char-count');
+      if (charEl) charEl.textContent = `${text.length} karakter`;
+    }
+
+    function copyWAText() {
+      const preview = document.getElementById('wa-preview');
+      if (!preview) return;
+      preview.select();
+      preview.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('Teks Info WhatsApp berhasil disalin!');
+      } catch (e) {
+        showToast('Gagal menyalin teks.');
+      }
+    }
+
+    function sendToWhatsApp() {
+      const text = document.getElementById('wa-preview')?.value || '';
+      const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank');
+    }
+
+    // =========================================================================
+    // 6. GOOGLE SHEETS LIVE SYNC & MULTI-ROW HEADER PARSER (SHEET "KALMAT")
+    // =========================================================================
+    function resolveSatuanAlias(rawHeader) {
+      if (!rawHeader) return null;
+      const clean = String(rawHeader).replace(/\s+/g, ' ').trim();
+      const low = clean.toLowerCase();
+      if (SATUAN_ALIASES[low]) return SATUAN_ALIASES[low];
+
+      const kicMatch = low.match(/ki[\s.]*c[\s.-]*(\d{3})/);
+      if (kicMatch) return `Ki C ${kicMatch[1]}`;
+      const kibMatch = low.match(/ki[\s.]*b[\s.-]*(\d{3})/);
+      if (kibMatch) return `Ki B ${kibMatch[1]}`;
+
+      const foundExact = ALL_SATUAN_LIST.find(s => s.satuan.toLowerCase() === low);
+      return foundExact ? foundExact.satuan : null;
+    }
+
+    function parseCSVRows(csvText) {
+      const rows = [];
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < csvText.length; i++) {
+        const ch = csvText[i];
+        const next = csvText[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            field += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            field += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ',') {
+            row.push(field.trim());
+            field = '';
+          } else if (ch === '\r' && next === '\n') {
+            row.push(field.trim());
+            rows.push(row);
+            row = [];
+            field = '';
+            i++;
+          } else if (ch === '\n' || ch === '\r') {
+            row.push(field.trim());
+            rows.push(row);
+            row = [];
+            field = '';
+          } else {
+            field += ch;
+          }
+        }
+      }
+      if (field.length > 0 || row.length > 0) {
+        row.push(field.trim());
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    function buildMultiRowColumnMap(rows, headerRowIdx) {
+      const parentRow = rows[headerRowIdx] || [];
+      const subRow = rows[headerRowIdx + 1] || [];
+      const maxCols = Math.max(parentRow.length, subRow.length);
+
+      let lastParent = '';
+      const colMap = {};
+
+      for (let c = 0; c < maxCols; c++) {
+        const pVal = (parentRow[c] || '').trim();
+        const sVal = (subRow[c] || '').trim();
+        if (pVal) lastParent = pVal;
+
+        const pLow = lastParent.toLowerCase();
+        const sLow = sVal.toLowerCase();
+
+        if (sLow === 'sisa' || sLow === 'ket' || sLow === 'jml' || sLow === 'sat' || sLow === 'no' || sLow === 'nama barang') continue;
+
+        let resolved = null;
+        if (pLow.includes('brigade') && ['1', '2', '3'].includes(sLow)) {
+          resolved = `Brigif ${sLow}`;
+        } else if (pLow.includes('resimen') && ['1', '2', '3'].includes(sLow)) {
+          resolved = `Menarhanud ${sLow}`;
+        } else if (pLow.includes('matra') && ['1', '2', '3'].includes(sLow)) {
+          resolved = `Denmatra ${sLow}`;
+        } else if (sVal) {
+          resolved = resolveSatuanAlias(sVal) || resolveSatuanAlias(`${lastParent} ${sVal}`);
+        } else if (pVal) {
+          resolved = resolveSatuanAlias(pVal);
+        }
+
+        if (resolved && resolved !== 'Sisa / Cadangan') {
+          colMap[c] = resolved;
+        }
+      }
+      return colMap;
+    }
+
+    function parseMatrixTable(rows) {
+      if (!Array.isArray(rows) || rows.length < 4) return 0;
+
+      let headerRowIdx = -1;
+      let barangColIdx = 1;
+      let satColIdx = 3;
+
+      for (let r = 0; r < Math.min(18, rows.length); r++) {
+        const row = rows[r] || [];
+        const idxNama = row.findIndex(cell => String(cell || '').toUpperCase().includes('NAMA BARANG'));
+        if (idxNama !== -1) {
+          headerRowIdx = r;
+          barangColIdx = idxNama;
+          const idxSat = row.findIndex(cell => String(cell || '').toUpperCase() === 'SAT');
+          if (idxSat !== -1) satColIdx = idxSat;
+          break;
+        }
+      }
+
+      if (headerRowIdx === -1) return 0;
+
+      const colMap = buildMultiRowColumnMap(rows, headerRowIdx);
+      const mappedCols = Object.keys(colMap).map(Number);
+      if (mappedCols.length === 0) return 0;
+
+      let updatedCount = 0;
+      let currentKategori = 'A. Alpal Lain-lain';
+
+      for (let r = headerRowIdx + 2; r < rows.length; r++) {
+        const row = rows[r] || [];
+        const noCell = String(row[barangColIdx - 1] || row[0] || '').trim();
+        const rawBarang = String(row[barangColIdx] || '').replace(/\s+/g, ' ').trim();
+        if (!rawBarang) continue;
+
+        if (/^[A-I]$/i.test(noCell)) {
+          currentKategori = `${noCell.toUpperCase()}. ${rawBarang}`;
+        }
+
+        const normBarang = rawBarang.toLowerCase();
+        let matchedMat = MATERIIL_MASTER.find(m => m.barang.toLowerCase() === normBarang);
+        if (!matchedMat) {
+          if (normBarang.includes('layar motorized')) matchedMat = MATERIIL_MASTER.find(m => m.kode === 'A4');
+          else if (normBarang.includes('layar tripod')) matchedMat = MATERIIL_MASTER.find(m => m.kode === 'A5');
+          else if (normBarang.includes('web camera')) matchedMat = MATERIIL_MASTER.find(m => m.kode === 'A7');
+          else if (normBarang.includes('lcd projector')) matchedMat = MATERIIL_MASTER.find(m => m.kode === 'A8');
+          else if (normBarang.includes('potong rumput dorong')) matchedMat = MATERIIL_MASTER.find(m => m.kode === 'A11');
+          else if (normBarang.includes('potong rumput gendong')) matchedMat = MATERIIL_MASTER.find(m => m.kode === 'A12');
+          else if (normBarang.includes('aldurlap') || normBarang.includes('alat dapur lapangan')) matchedMat = MATERIIL_MASTER.find(m => m.kode === 'C1');
+          else if (normBarang.includes('alpalsus phh')) matchedMat = MATERIIL_MASTER.find(m => m.kode === 'D1');
+          else if (normBarang === 'hitam' || normBarang.includes('ippset (hitam)')) matchedMat = MATERIIL_MASTER.find(m => m.kode === 'F1');
+          else if (normBarang === 'olive green' || normBarang.includes('ippset (olive')) matchedMat = MATERIIL_MASTER.find(m => m.kode === 'F2');
+          else matchedMat = MATERIIL_MASTER.find(m => normBarang.startsWith(m.barang.toLowerCase()));
+        }
+
+        if (!matchedMat) continue;
+
+        mappedCols.forEach(cIdx => {
+          const satuanName = colMap[cIdx];
+          const numVal = parseInt(String(row[cIdx] || '').replace(/[^\d]/g, ''), 10) || 0;
+          const id = `KALMAT__${satuanName}__${matchedMat.kode}`;
+          const existing = appData.find(x => x.id === id);
+
+          if (numVal > 0) {
+            if (existing) {
+              existing.alokasi = numVal;
+              if (existing.terkirim > numVal) existing.terkirim = numVal;
+            } else {
+              const sObj = ALL_SATUAN_LIST.find(s => s.satuan === satuanName) || {
+                satuan: satuanName,
+                kelompok: 'SATUAN ATAS LAIN'
+              };
+              appData.push({
+                id,
+                sheetSource: 'KALMAT',
+                satuan: sObj.satuan,
+                kelompok: sObj.kelompok,
+                kode: matchedMat.kode,
+                kategori: matchedMat.kategori || currentKategori,
+                barang: matchedMat.barang,
+                satuanBarang: String(row[satColIdx] || matchedMat.satuanBarang).trim() || matchedMat.satuanBarang,
+                alokasi: numVal,
+                terkirim: 0,
+                tanggal: '',
+                keterangan: '',
+                riwayat: []
+              });
+            }
+            updatedCount++;
+          } else if (existing) {
+            existing.alokasi = 0;
+            existing.terkirim = 0;
+          }
+        });
+      }
+
+      if (updatedCount > 0) {
+        appData = appData.filter(x => x.alokasi > 0);
+      }
+      return updatedCount;
+    }
+
+    async function fetchSheetViaCSV() {
+      const urls = [
+        `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&gid=${KALMAT_GID}`,
+        `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${KALMAT_GID}`
+      ];
+      for (const url of urls) {
+        try {
+          const resp = await fetch(url, { cache: 'no-store' });
+          if (resp.ok) {
+            const text = await resp.text();
+            if (text && !text.trim().startsWith('<!DOCTYPE html')) {
+              const rows = parseCSVRows(text);
+              const count = parseMatrixTable(rows);
+              if (count > 0) return { updatedCount: count, mode: 'LIVE GOOGLE SHEET' };
+            }
+          }
+        } catch (e) {
+          // Try next endpoint
+        }
+      }
+      return null;
+    }
+
+    async function syncAllSheetsLive(manual = false) {
+      const icon = document.getElementById('header-sync-icon');
+      const statusText = document.getElementById('sync-status-text');
+      const logBox = document.getElementById('sync-log-box');
+      if (icon) icon.classList.add('spin');
+
+      const syncRes = await fetchSheetViaCSV();
+
+      if (icon) icon.classList.remove('spin');
+
+      if (syncRes && syncRes.updatedCount > 0) {
+        saveAppData();
+        renderAllocationList();
+        if (currentTab === 'rekap') renderRekapList();
+        if (statusText) statusText.textContent = 'LIVE SYNC';
+        if (logBox) logBox.textContent = `Status: Tersinkronisasi (${syncRes.updatedCount} sel alokasi dari Sheet KALMAT • ${new Date().toLocaleTimeString('id-ID')})`;
+        if (manual) showToast(`Sinkronisasi Live berhasil (${syncRes.updatedCount} data terbaca).`);
+      } else {
+        if (statusText) statusText.textContent = 'CACHE LOKAL';
+        if (logBox) logBox.textContent = `Status: Menggunakan data tabel terpadu KALMAT lokal (Sandbox/Offline Ready • ${appData.length} entri)`;
+        if (manual) showToast('Menampilkan data tabel KALMAT lokal.');
+      }
+    }
+
+    function toggleAutoSync(checked) {
+      autoSyncEnabled = checked;
+      localStorage.setItem(AUTOSYNC_KEY, checked ? '1' : '0');
+      if (autoSyncTimer) clearInterval(autoSyncTimer);
+      if (autoSyncEnabled) {
+        autoSyncTimer = setInterval(() => syncAllSheetsLive(false), 30000);
+      }
+    }
+
+    // =========================================================================
+    // 7. EXCEL (.XLSX) EXPORT & IMPORT + 2-WAY APPS SCRIPT SYNC
+    // =========================================================================
+    function exportToExcel() {
+      const sheetRows = appData.filter(i => i.sheetSource === 'KALMAT');
+      const detailData = sheetRows.map((i, idx) => ({
+        No: idx + 1,
+        Kelompok: i.kelompok,
+        Satuan_Tujuan: i.satuan,
+        Kategori: i.kategori,
+        Nama_Barang: i.barang,
+        Satuan_Barang: i.satuanBarang,
+        Alokasi: i.alokasi,
+        Terkirim: i.terkirim,
+        Sisa: Math.max(0, i.alokasi - i.terkirim),
+        Tanggal_Pengiriman: i.tanggal || '',
+        Keterangan: i.keterangan || ''
+      }));
+
+      const rekapMap = new Map();
+      sheetRows.forEach(i => {
+        if (!rekapMap.has(i.barang)) {
+          rekapMap.set(i.barang, {
+            Kategori: i.kategori,
+            Nama_Barang: i.barang,
+            Satuan: i.satuanBarang,
+            Total_Alokasi: 0,
+            Sudah_Terkirim: 0,
+            Belum_Terkirim: 0
+          });
+        }
+        const r = rekapMap.get(i.barang);
+        r.Total_Alokasi += i.alokasi;
+        r.Sudah_Terkirim += i.terkirim;
+        r.Belum_Terkirim += Math.max(0, i.alokasi - i.terkirim);
+      });
+
+      const rekapSatuanMap = new Map();
+      sheetRows.forEach(i => {
+        if (!rekapSatuanMap.has(i.satuan)) {
+          rekapSatuanMap.set(i.satuan, {
+            Kelompok: i.kelompok,
+            Satuan_Tujuan: i.satuan,
+            Jenis_Barang: 0,
+            Daftar_Barang: [],
+            Jumlah_Total: 0,
+            Sudah_Terkirim: 0,
+            Belum_Terkirim: 0
+          });
+        }
+        const rs = rekapSatuanMap.get(i.satuan);
+        rs.Jenis_Barang += 1;
+        rs.Daftar_Barang.push(`${i.barang} (${i.terkirim}/${i.alokasi} ${i.satuanBarang})`);
+        rs.Jumlah_Total += i.alokasi;
+        rs.Sudah_Terkirim += i.terkirim;
+        rs.Belum_Terkirim += Math.max(0, i.alokasi - i.terkirim);
+      });
+      const rekapSatuanRows = Array.from(rekapSatuanMap.values()).map(rs => ({
+        ...rs,
+        Daftar_Barang: rs.Daftar_Barang.join('; ')
+      }));
+
+      if (typeof XLSX !== 'undefined') {
+        const wb = XLSX.utils.book_new();
+        const ws1 = XLSX.utils.json_to_sheet(detailData);
+        const ws2 = XLSX.utils.json_to_sheet(rekapSatuanRows);
+        const ws3 = XLSX.utils.json_to_sheet(Array.from(rekapMap.values()));
+        XLSX.utils.book_append_sheet(wb, ws1, 'KALMAT');
+        XLSX.utils.book_append_sheet(wb, ws2, 'REKAP_PERSATUAN');
+        XLSX.utils.book_append_sheet(wb, ws3, 'REKAP_PERBARANG');
+        XLSX.writeFile(wb, `ALOKASI_BEKAL_KORPASGAT_TA2026_${getTodayISO()}.xlsx`);
+        showToast('File Excel (.xlsx) dengan Rekap Per Satuan berhasil diunduh!');
+      } else {
+        const csvHeader = Object.keys(detailData[0] || {}).join(',');
+        const csvBody = detailData.map(r => Object.values(r).map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+        const blob = new Blob([csvHeader + '\n' + csvBody], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `ALOKASI_BEKAL_KORPASGAT_TA2026_${getTodayISO()}.csv`;
+        link.click();
+        showToast('File CSV berhasil diunduh!');
+      }
+    }
+
+    function importFromExcel(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          if (typeof XLSX !== 'undefined') {
+            const data = new Uint8Array(e.target.result);
+            const wb = XLSX.read(data, { type: 'array' });
+            const firstSheet = wb.Sheets[wb.SheetNames[0]];
+            const matrixRows = XLSX.utils.sheet_to_json(firstSheet, { header: 1 });
+            const count = parseMatrixTable(matrixRows);
+            if (count > 0) {
+              saveAppData();
+              renderAllocationList();
+              showToast(`Berhasil mengimpor ${count} sel alokasi dari Excel!`);
+            } else {
+              const objRows = XLSX.utils.sheet_to_json(firstSheet);
+              let imported = 0;
+              objRows.forEach(r => {
+                const sat = r.Satuan_Tujuan || r.Satuan;
+                const brg = r.Nama_Barang || r.Barang;
+                const found = appData.find(x => x.satuan === sat && x.barang === brg);
+                if (found) {
+                  if (r.Alokasi !== undefined) found.alokasi = Number(r.Alokasi) || found.alokasi;
+                  if (r.Terkirim !== undefined) found.terkirim = Math.min(found.alokasi, Math.max(0, Number(r.Terkirim) || 0));
+                  if (r.Tanggal_Pengiriman) found.tanggal = String(r.Tanggal_Pengiriman);
+                  if (r.Keterangan !== undefined) found.keterangan = String(r.Keterangan);
+                  imported++;
+                }
+              });
+              saveAppData();
+              renderAllocationList();
+              showToast(`Berhasil memperbarui ${imported} baris laporan dari Excel!`);
+            }
+          }
+        } catch (err) {
+          showToast('Gagal membaca file Excel: ' + err.message);
+        }
+        event.target.value = '';
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function toggleAppsScriptCode() {
+      const box = document.getElementById('gas-code-box');
+      if (box) box.classList.toggle('hidden');
+    }
+
+    function copyGASCode() {
+      const code = document.getElementById('gas-code-text')?.textContent || '';
+      const ta = document.createElement('textarea');
+      ta.value = code;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Kode Apps Script berhasil disalin!');
+    }
+
+    async function saveAndPushGAS() {
+      const url = document.getElementById('gas-url-input')?.value.trim();
+      if (!url) {
+        showToast('Masukkan URL Web App Google Apps Script terlebih dahulu.');
+        return;
+      }
+      localStorage.setItem(GAS_URL_KEY, url);
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ items: appData })
+        });
+        showToast('Data pengiriman berhasil dikirim ke Google Sheets!');
+      } catch (e) {
+        showToast('Gagal mengirim ke Google Apps Script.');
+      }
+    }
+
+    function confirmResetLocal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+
+    function executeResetLocal() {
+      appData.forEach(item => {
+        item.terkirim = 0;
+        item.tanggal = '';
+        item.keterangan = '';
+        item.riwayat = [];
+      });
+      saveAppData();
+      renderAllocationList();
+      if (currentTab === 'rekap') renderRekapList();
+      closeResetModal();
+      showToast('Seluruh catatan pengiriman lokal berhasil direset.');
+    }
+
+    // =========================================================================
+    // 8. INITIALIZATION ON WINDOW LOAD
+    // =========================================================================
+    window.onload = function () {
+      loadAppData();
+      refreshGroupChips();
+      populateSatuanDropdowns();
+      populateKategoriDropdown();
+
+      const waDate = document.getElementById('wa-tanggal');
+      if (waDate) waDate.value = getTodayISO();
+
+      const savedGasUrl = localStorage.getItem(GAS_URL_KEY);
+      const gasInput = document.getElementById('gas-url-input');
+      if (savedGasUrl && gasInput) gasInput.value = savedGasUrl;
+
+      renderAllocationList();
+      syncAllSheetsLive(false);
+
+      const savedAuto = localStorage.getItem(AUTOSYNC_KEY);
+      if (savedAuto !== '0') {
+        autoSyncTimer = setInterval(() => syncAllSheetsLive(false), 30000);
+      }
+    };
+  </script>
+</body>
+</html>
